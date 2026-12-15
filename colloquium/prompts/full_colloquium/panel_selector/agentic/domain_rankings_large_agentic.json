@@ -1,0 +1,217 @@
+{
+  "domains": [
+    "software_engineering",
+    "terminal_tasks",
+    "skills_workflows",
+    "general_agentic"
+  ],
+  "fallback_domain": "general_agentic",
+  "verifiable_prior": {
+    "software_engineering": false,
+    "terminal_tasks": false,
+    "skills_workflows": false,
+    "general_agentic": false
+  },
+  "rankings": {
+    "software_engineering": {
+      "1": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "terminal_tasks": {
+      "1": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "skills_workflows": {
+      "1": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "general_agentic": {
+      "1": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ]
+    }
+  }
+}

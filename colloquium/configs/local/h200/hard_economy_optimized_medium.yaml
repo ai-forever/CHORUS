@@ -1,0 +1,69 @@
+# Medium 面板，每个检查点总参数不超过 9B。
+# 需要带有 K2-Horizon 推理解析器和工具调用解析器的 vLLM 构建。
+swarm_class: colloquium.ColloquiumHardSwarm
+servers:
+- model_path: IFM/K2-Horizon-7B
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: "0"
+  tensor_parallel_size: 1
+  dtype: bfloat16
+  gpu_memory_utilization: 0.9
+  max_model_len: 131072
+  trust_remote_code: true
+  reasoning_parser: k2_horizon
+  tool_call_parser: k2_horizon
+  enable_auto_tool_choice: true
+  cot:
+    'on':
+      chat_template_kwargs:
+        reasoning_effort: high
+        tool_call_format: xml
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+- model_path: ibm-granite/granite-4.2-8b
+  port: 8102
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: "1"
+  tensor_parallel_size: 1
+  dtype: bfloat16
+  gpu_memory_utilization: 0.9
+  max_model_len: 131072
+  reasoning_parser: nemotron_v3
+  tool_call_parser: qwen3_coder
+  enable_auto_tool_choice: true
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+
+roles:
+  judge: IFM/K2-Horizon-7B
+judge_tools_from_panel: false
+combo_review_min_args_chars: 2000
+routes:
+  complex:
+    policy: HardComboEconomyOptimized
+    prompt_version: hard_v2
+    agent_prompt_version: agent_hard_v1
+    judge_reasoning_fallback: true
+    panel_reasoning_fallback: true
+    panel:
+    - model_key: IFM/K2-Horizon-7B
+    - model_key: ibm-granite/granite-4.2-8b
+    judge_sampling:
+      max_tokens: 32768
+
+enforce_client_sampling: false
+guided_backend: xgrammar
+request_timeout_sec: 3600
+startup_timeout_sec: 5400
+seed: 42

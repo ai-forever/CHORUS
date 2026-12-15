@@ -1,0 +1,12 @@
+{
+  "comment": "threshold=null uses the decision_model.json checkpoint threshold.",
+  "models": {
+    "lite": {
+      "name": "Qwen3.6-35B-A3B"
+    },
+    "hard": {
+      "name": "Qwen3.8-27B"
+    }
+  },
+  "threshold": null
+}

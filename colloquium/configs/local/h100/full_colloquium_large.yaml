@@ -1,0 +1,245 @@
+# 大模型上的完整 colloquium（FullColloquiumPolicy），公开基准上质量最佳。
+# 面板：GLM-5.2、Qwen3.5-397B、Kimi-K2.6、Hy3。complexity_classifier 与 writer：GLM-5.2；judge：Qwen3.5-397B。
+# 结果：7 个公开基准（GPQA-Diamond、HumanEval+、MATH-500、MMLU-Pro-EN、MMLU-RU、BFCL-v4、IFBench），推理模式：平均 0.869（最佳单模型 Qwen3.5-397B 为 0.845）。
+# 硬件：4 个节点 × 8 张 GPU（每个节点一个模型，node_rank 0–3）。
+#
+# 启动：python -m colloquium.serve --config colloquium/configs/local/h100/full_colloquium_large.yaml --port 8000
+# 多节点启动见 colloquium/configs/local/README.md。
+
+swarm_class: colloquium.ColloquiumSwarm
+servers:
+- model_path: QuantTrio/GLM-5.2-Int4-Int8Mix
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: bfloat16
+  gpu_memory_utilization: 0.88
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: glm45
+  tool_call_parser: glm47
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    quantization: compressed-tensors
+    enable-expert-parallel: true
+    kv-cache-dtype: fp8
+    max-num-seqs: 32
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: true
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: Qwen/Qwen3.5-397B-A17B-FP8
+  port: 8101
+  host: localhost
+  node_rank: 1
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 1
+  data_parallel_size: 8
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  enable_auto_tool_choice: false
+  extra_vllm_args:
+    enable-expert-parallel: true
+    language-model-only: true
+    max-num-seqs: 32
+    moe-backend: triton
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_USE_DEEP_GEMM: '0'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: true
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: moonshotai/Kimi-K2.6
+  port: 8101
+  host: localhost
+  node_rank: 2
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.96
+  max_model_len: 65536
+  trust_remote_code: true
+  reasoning_parser: kimi_k2
+  enable_auto_tool_choice: false
+  extra_vllm_args:
+    kv-cache-dtype: fp8
+    mm-encoder-tp-mode: data
+    max-num-batched-tokens: 4096
+    max-num-seqs: 16
+    max-cudagraph-capture-size: 16
+    compilation-config:
+      pass_config:
+        fuse_allreduce_rms: false
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_DISABLE_SHARED_EXPERTS_STREAM: '1'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    thinking: true
+  cot:
+    'on':
+      chat_template_kwargs:
+        thinking: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: tencent/Hy3-FP8
+  port: 8101
+  host: localhost
+  node_rank: 3
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: hy_v3
+  enable_auto_tool_choice: false
+  extra_vllm_args:
+    speculative-config:
+      method: mtp
+      num_speculative_tokens: 1
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+    CPATH: ${CUDA_HOME:/usr/local/cuda}/targets/x86_64-linux/include
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    reasoning_effort: high
+  cot:
+    'on':
+      chat_template_kwargs:
+        reasoning_effort: high
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+
+roles:
+  complexity_classifier: QuantTrio/GLM-5.2-Int4-Int8Mix
+  judge: Qwen/Qwen3.5-397B-A17B-FP8
+  writer: QuantTrio/GLM-5.2-Int4-Int8Mix
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+complexity_classifier_task_type: true
+routes:
+  trivial:
+    policy: TrivialPolicy
+    prompt_version: null
+    writer_prompt_version: null
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  simple:
+    policy: FullColloquiumPolicy
+    prompt_version: simple_v4
+    writer_prompt_version: v4
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+      cot: 'on'
+    - model_key: moonshotai/Kimi-K2.6
+      cot: 'on'
+    - model_key: tencent/Hy3-FP8
+      cot: 'on'
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+      cot: 'on'
+    panel_guided_json: false
+    panel_tool_calls_as_text: true
+    judge_salvage_truncated_json: true
+    writer_reasoning: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  complex:
+    policy: FullColloquiumPolicy
+    prompt_version: v4
+    writer_prompt_version: v4
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+      cot: 'on'
+    - model_key: moonshotai/Kimi-K2.6
+      cot: 'on'
+    - model_key: tencent/Hy3-FP8
+      cot: 'on'
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+      cot: 'on'
+    panel_guided_json: true
+    panel_tool_calls_as_text: true
+    judge_salvage_truncated_json: true
+    writer_reasoning: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+
+enforce_client_sampling: false
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 3600
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

@@ -1,0 +1,281 @@
+{
+  "domains": [
+    "science_qa",
+    "code",
+    "math",
+    "english_knowledge",
+    "russian_knowledge",
+    "function_calling",
+    "instructive_task",
+    "multi_turn_agents"
+  ],
+  "fallback_domain": "english_knowledge",
+  "verifiable_prior": {
+    "science_qa": true,
+    "code": true,
+    "math": true,
+    "english_knowledge": false,
+    "russian_knowledge": false,
+    "function_calling": true,
+    "instructive_task": true,
+    "multi_turn_agents": false
+  },
+  "rankings": {
+    "science_qa": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        },
+        {
+          "model_key": "JetBrains/Mellum2-12B-A2.5B-Instruct",
+          "cot": "off"
+        }
+      ]
+    },
+    "code": {
+      "1": [
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        },
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        },
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        },
+        {
+          "model_key": "JetBrains/Mellum2-12B-A2.5B-Instruct",
+          "cot": "off"
+        }
+      ]
+    },
+    "math": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        },
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        },
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        },
+        {
+          "model_key": "JetBrains/Mellum2-12B-A2.5B-Thinking",
+          "cot": "on"
+        }
+      ]
+    },
+    "english_knowledge": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        },
+        {
+          "model_key": "JetBrains/Mellum2-12B-A2.5B-Thinking",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        },
+        {
+          "model_key": "JetBrains/Mellum2-12B-A2.5B-Thinking",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        }
+      ]
+    },
+    "russian_knowledge": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        },
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        }
+      ]
+    },
+    "function_calling": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        },
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        }
+      ]
+    },
+    "instructive_task": {
+      "1": [
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "WeiboAI/VibeThinker-3B",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Thinking-2507",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "on"
+        }
+      ]
+    },
+    "multi_turn_agents": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        },
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-4B",
+          "cot": "off"
+        },
+        {
+          "model_key": "google/gemma-4-E4B-it",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3-4B-Instruct-2507",
+          "cot": "off"
+        }
+      ]
+    }
+  }
+}

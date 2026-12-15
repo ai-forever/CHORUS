@@ -1,0 +1,209 @@
+# 面向智能体的可验证回答（VerifiableAdaptiveFullColloquiumLarge，路由器使用智能体领域）：
+# 可验证步骤交给 top-1 专家，否则 top-3；回答始终经过 judge 与 writer。
+# 面板：GLM-5.1、Kimi-K2.6、Qwen3.5-397B、MiniMax-M3。complexity_classifier 与 writer：GLM-5.1；judge 与路由：Qwen3.5-397B。
+# 结果：SWE-bench Verified（100 个任务）：77.0%，每个任务约 52 PFLOPs。
+# 通过 OpenRouter API：模型、提示词与采样参数与 local/h200 相同；上述结果在自有 GPU 上测得。
+#
+# 启动：export OPENROUTER_API_KEY=...
+#       python -m colloquium.serve --config colloquium/configs/remote/verifiable_large_agentic.yaml --port 8000
+
+swarm_class: colloquium.ColloquiumSwarm
+agentic_mode: true
+model_backend: remote_api
+remote_api:
+  base_url: https://openrouter.ai/api/v1
+  api_key: ${OPENROUTER_API_KEY}
+  headers:
+    X-Title: chorus
+  session:
+    headers:
+    - x-session-id
+    body_fields:
+    - session_id
+
+servers:
+- model_path: z-ai/glm-5.1
+  model_key: zai-org/GLM-5.1-FP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+- model_path: moonshotai/kimi-k2.6
+  model_key: moonshotai/Kimi-K2.6
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        max_tokens: 32768
+- model_path: qwen/qwen3.5-397b-a17b
+  model_key: Qwen/Qwen3.5-397B-A17B-FP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+        repetition_penalty: 1.0
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 1.5
+        repetition_penalty: 1.0
+        max_tokens: 32768
+- model_path: minimax/minimax-m3
+  model_key: MiniMaxAI/MiniMax-M3-MXFP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 40
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 40
+        max_tokens: 32768
+
+roles:
+  complexity_classifier: zai-org/GLM-5.1-FP8
+  judge: Qwen/Qwen3.5-397B-A17B-FP8
+  writer: zai-org/GLM-5.1-FP8
+
+panel_selector:
+  selector_class: StructuredPanelSelector
+  model_key: Qwen/Qwen3.5-397B-A17B-FP8
+  candidate_count: 4
+  selected_count: 3
+  emit_verifiability: true
+  prompt_version: v3
+  domain_rankings_file: domain_rankings_large_agentic.json
+  sampling:
+    max_tokens: 8192
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+complexity_classifier_task_type: true
+routes:
+  trivial:
+    policy: TrivialPolicy
+    writer_strip_leading_newlines: true
+    prompt_version: null
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+  simple:
+    policy: VerifiableAdaptiveFullColloquiumLarge
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v6
+    writer_prompt_version: simple_v7
+    agent_prompt_version: agent_v7
+    agent_writer_prompt_version: agent_v7
+    writer_cot: 'on'
+    panel:
+    - model_key: zai-org/GLM-5.1-FP8
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    panel_guided_json: false
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+  complex:
+    policy: VerifiableAdaptiveFullColloquiumLarge
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: v6
+    writer_prompt_version: v7
+    agent_prompt_version: agent_v7
+    agent_writer_prompt_version: agent_v7
+    writer_cot: 'on'
+    panel:
+    - model_key: zai-org/GLM-5.1-FP8
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+
+enforce_client_sampling: false
+writer_default_max_tokens: 32768
+debug: false
+request_timeout_sec: 3600
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

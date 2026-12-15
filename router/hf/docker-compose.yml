@@ -1,0 +1,27 @@
+# 在仓库根目录运行：  docker compose -f router/hf/docker-compose.yml up -d --build
+services:
+  router:
+    build:
+      context: ../..
+      dockerfile: router/hf/Dockerfile
+      args:
+        TORCH_CUDA: cu130  # NVIDIA 驱动 >= 580
+    image: chorus-router:latest
+    ports:
+      - "${ROUTER_PORT:-8001}:8000"
+    volumes:
+      - ${ROUTER_CHECKPOINT_HOST:-../../checkpoints/chorus-router}:/app/checkpoints/chorus-router:ro
+      # 阈值和模型名称可以修改，无需重新构建镜像
+      - ../../router/config:/app/router/config:ro
+    environment:
+      ROUTER_DEVICE: cuda      # cpu：不用 GPU（很慢，仅用于检查）
+      ROUTER_DTYPE: bfloat16
+      ROUTER_BATCH_SIZE: "8"   # 每次模型前向处理的任务数
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

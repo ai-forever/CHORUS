@@ -1,0 +1,425 @@
+{
+  "domains": [
+    "science_qa",
+    "code",
+    "math",
+    "english_knowledge",
+    "russian_knowledge",
+    "function_calling",
+    "instructive_task",
+    "multi_turn_agents"
+  ],
+  "fallback_domain": "english_knowledge",
+  "verifiable_prior": {
+    "science_qa": true,
+    "code": true,
+    "math": true,
+    "english_knowledge": false,
+    "russian_knowledge": false,
+    "function_calling": true,
+    "instructive_task": true,
+    "multi_turn_agents": false
+  },
+  "rankings": {
+    "science_qa": {
+      "1": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "off"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "off"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "code": {
+      "1": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "math": {
+      "1": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "english_knowledge": {
+      "1": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "russian_knowledge": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "off"
+        }
+      ]
+    },
+    "function_calling": {
+      "1": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ]
+    },
+    "instructive_task": {
+      "1": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ]
+    },
+    "multi_turn_agents": {
+      "1": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        }
+      ],
+      "2": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        }
+      ],
+      "3": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        }
+      ],
+      "4": [
+        {
+          "model_key": "Qwen/Qwen3.5-397B-A17B-FP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "moonshotai/Kimi-K2.6",
+          "cot": "on"
+        },
+        {
+          "model_key": "MiniMaxAI/MiniMax-M3-MXFP8",
+          "cot": "on"
+        },
+        {
+          "model_key": "zai-org/GLM-5.1-FP8",
+          "cot": "on"
+        }
+      ]
+    }
+  }
+}
