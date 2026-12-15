@@ -1,0 +1,364 @@
+# Verifiable answers on small models (VerifiableAdaptiveFullColloquium): the expert selector returns the domain and a
+# verifiable flag. A verifiable expert answer is not rewritten; non-verifiable ones go top-k → judge → writer.
+# Panel: Qwen3.5-4B, Qwen3-4B Instruct/Thinking, Mellum2-12B-A2.5B Instruct/Thinking, Gemma-4-E4B, VibeThinker-3B. ComplexityClassifier and writer: Qwen3.5-4B; judge and expert selector: gpt-oss-20b.
+# Result: 8 open benchmarks (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): average 0.726, the best policy on small models:
+# +6.4 pts over Qwen3.5-4B, IFBench 0.613 vs 0.303.
+# Hardware: one node, 8 GPUs.
+#
+# Run: python -m colloquium.serve --config colloquium/configs/local/h100/verifiable_small.yaml --port 8000
+# Multi-node launch: see colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumSwarm
+servers:
+- model_path: Qwen/Qwen3.5-4B
+  port: 8103
+  host: localhost
+  cuda_visible_devices: '5'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  tool_call_parser: qwen3_xml
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 128
+    kv-cache-memory-bytes: 21474836480
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: google/gemma-4-E4B-it
+  port: 8106
+  host: localhost
+  cuda_visible_devices: '0'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: gemma4
+  tool_call_parser: gemma4
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    limit-mm-per-prompt:
+      image: 0
+      audio: 0
+    max-num-seqs: 256
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      extra_body:
+        skip_special_tokens: false
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: WeiboAI/VibeThinker-3B
+  port: 8105
+  host: localhost
+  cuda_visible_devices: '1'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.45
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: deepseek_r1
+  tool_call_parser: hermes
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 128
+    kv-cache-memory-bytes: 21474836480
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: Qwen/Qwen3-4B-Instruct-2507
+  port: 8109
+  host: localhost
+  cuda_visible_devices: '1'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.45
+  max_model_len: 65536
+  trust_remote_code: false
+  tool_call_parser: hermes
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 128
+    kv-cache-memory-bytes: 21474836480
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: Qwen/Qwen3-4B-Thinking-2507
+  port: 8108
+  host: localhost
+  cuda_visible_devices: '2'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: deepseek_r1
+  tool_call_parser: hermes
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 128
+    kv-cache-memory-bytes: 21474836480
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: JetBrains/Mellum2-12B-A2.5B-Thinking
+  port: 8104
+  host: localhost
+  cuda_visible_devices: '3'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  tool_call_parser: hermes
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 256
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: JetBrains/Mellum2-12B-A2.5B-Instruct
+  port: 8110
+  host: localhost
+  cuda_visible_devices: '4'
+  tensor_parallel_size: 1
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  tool_call_parser: hermes
+  enable_auto_tool_choice: true
+  guided_backend_override: xgrammar
+  extra_vllm_args:
+    max-num-seqs: 256
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+- model_path: openai/gpt-oss-20b
+  port: 8102
+  host: localhost
+  cuda_visible_devices: 6,7
+  tensor_parallel_size: 1
+  data_parallel_size: 2
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: openai_gptoss
+  enable_auto_tool_choice: false
+  extra_vllm_args:
+    max-num-seqs: 256
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    reasoning_effort: low
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 8192
+
+roles:
+  complexity_classifier: Qwen/Qwen3.5-4B
+  judge: openai/gpt-oss-20b
+  writer: Qwen/Qwen3.5-4B
+
+panel_selector:
+  selector_class: StructuredPanelSelector
+  model_key: openai/gpt-oss-20b
+  candidate_count: 7
+  selected_count: 1
+  emit_verifiability: true
+  prompt_version: v3
+  sampling:
+    temperature: 0.7
+    top_p: 0.3
+    repetition_penalty: 1.1
+    max_tokens: 8192
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+routes:
+  trivial:
+    policy: VerifiableAdaptiveFullColloquium
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v4
+    writer_prompt_version: v4
+    writer_cot: 'off'
+    panel:
+    - model_key: Qwen/Qwen3.5-4B
+    - model_key: Qwen/Qwen3-4B-Instruct-2507
+    - model_key: Qwen/Qwen3-4B-Thinking-2507
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Instruct
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Thinking
+    - model_key: google/gemma-4-E4B-it
+    - model_key: WeiboAI/VibeThinker-3B
+    panel_guided_json: false
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 8192
+  simple:
+    policy: VerifiableAdaptiveFullColloquium
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v4
+    writer_prompt_version: v4
+    writer_cot: 'off'
+    panel:
+    - model_key: Qwen/Qwen3.5-4B
+    - model_key: Qwen/Qwen3-4B-Instruct-2507
+    - model_key: Qwen/Qwen3-4B-Thinking-2507
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Instruct
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Thinking
+    - model_key: google/gemma-4-E4B-it
+    - model_key: WeiboAI/VibeThinker-3B
+    panel_guided_json: false
+    simple_judge_version: simple_priority_v1
+    judge_reasoning_effort: medium
+    judge_sampling:
+      max_tokens: 8192
+  complex:
+    policy: VerifiableAdaptiveFullColloquium
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: v4
+    writer_prompt_version: v4
+    writer_cot: 'off'
+    panel:
+    - model_key: Qwen/Qwen3.5-4B
+    - model_key: Qwen/Qwen3-4B-Instruct-2507
+    - model_key: Qwen/Qwen3-4B-Thinking-2507
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Instruct
+    - model_key: JetBrains/Mellum2-12B-A2.5B-Thinking
+    - model_key: google/gemma-4-E4B-it
+    - model_key: WeiboAI/VibeThinker-3B
+    panel_guided_json: true
+    complex_verifiable_judge_version: single_critique_v1
+    judge_reasoning_effort: high
+    judge_sampling:
+      max_tokens: 8192
+
+enforce_client_sampling: false
+guided_backend: guidance
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 1800
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

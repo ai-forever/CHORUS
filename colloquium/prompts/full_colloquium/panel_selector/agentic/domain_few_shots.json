@@ -1,0 +1,46 @@
+{
+ "en": [
+  {
+   "domain": "software_engineering",
+   "user": "In the repository at /testbed, `Query.bulk_update()` silently drops rows when the batch contains a None primary key. Fix the bug so the project's tests pass. Do not modify the tests.",
+   "hint": "Change inside an existing code repository that must pass tests (like SWE-bench)."
+  },
+  {
+   "domain": "terminal_tasks",
+   "user": "Build the CompCert C compiler from the sources in /app and make `ccomp` available on PATH. The build must work offline.",
+   "hint": "Hands-on shell / build / system work in a container (like Terminal-Bench)."
+  },
+  {
+   "domain": "skills_workflows",
+   "user": "Using /root/sales.xlsx, compute quarterly revenue by region, add a pivot sheet and save a bar chart of the totals into /root/report.pptx.",
+   "hint": "Domain workflow that produces an artifact with specialized libraries (like SkillsBench)."
+  },
+  {
+   "domain": "general_agentic",
+   "user": "Look through this project and tell me which modules would have to change to support multi-tenancy.",
+   "hint": "Agentic exploration without a fixed artifact; none of the specific domains fits."
+  }
+ ],
+ "ru": [
+  {
+   "domain": "software_engineering",
+   "user": "В репозитории /testbed `Query.bulk_update()` молча теряет строки, если в батче есть первичный ключ None. Исправь баг так, чтобы тесты проекта проходили. Тесты не меняй.",
+   "hint": "Изменение в существующем репозитории, которое должно пройти тесты (как SWE-bench)."
+  },
+  {
+   "domain": "terminal_tasks",
+   "user": "Собери компилятор CompCert из исходников в /app и сделай `ccomp` доступным в PATH. Сборка должна работать без сети.",
+   "hint": "Практическая работа в shell: сборка, настройка, системные задачи в контейнере (как Terminal-Bench)."
+  },
+  {
+   "domain": "skills_workflows",
+   "user": "По файлу /root/sales.xlsx посчитай выручку по регионам за кварталы, добавь лист со сводной таблицей и сохрани столбчатую диаграмму итогов в /root/report.pptx.",
+   "hint": "Предметный workflow, результат — артефакт, сделанный специализированными библиотеками (как SkillsBench)."
+  },
+  {
+   "domain": "general_agentic",
+   "user": "Посмотри проект и скажи, какие модули придётся менять, чтобы поддержать multi-tenancy.",
+   "hint": "Агентное исследование без конкретного артефакта; ни одна из специальных областей не подходит."
+  }
+ ]
+}

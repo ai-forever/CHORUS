@@ -1,0 +1,95 @@
+# Agentic colloquium with no CoT on service requests (HardComboEconomyServiceNoCoT): a request without tools is
+# answered by one model without reasoning (service_model); turns with tools work as in HardComboEconomyOptimized.
+# Panel: Kimi-K2.6 and DeepSeek-V4-Pro (reasoning high); judge and service_model: Kimi-K2.6.
+# Result: CoworkBench: 57.6% (Kimi-K2.6: 56.1%, DeepSeek-V4-Pro: 53.5%).
+# Via the OpenRouter API: same models, prompts and sampling as local/h200; the result above was measured on own GPUs.
+#
+# Run: export OPENROUTER_API_KEY=...
+#      python -m colloquium.serve --config colloquium/configs/remote/hard_economy_service_nocot.yaml --port 8000
+
+swarm_class: colloquium.ColloquiumHardSwarm
+model_backend: remote_api
+remote_api:
+  base_url: https://openrouter.ai/api/v1
+  api_key: ${OPENROUTER_API_KEY}
+  headers:
+    X-Title: chorus
+  session:
+    headers:
+    - x-session-id
+    body_fields:
+    - session_id
+
+servers:
+- model_path: deepseek/deepseek-v4-pro
+  model_key: deepseek-ai/DeepSeek-V4-Pro
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          effort: high
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 8192
+- model_path: moonshotai/kimi-k2.6
+  model_key: moonshotai/Kimi-K2.6
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        max_tokens: 32768
+
+roles:
+  judge: moonshotai/Kimi-K2.6
+
+service_model: moonshotai/Kimi-K2.6
+combo_review_min_args_chars: 2000
+routes:
+  complex:
+    policy: HardComboEconomyServiceNoCoT
+    prompt_version: hard_v2
+    agent_prompt_version: agent_hard_v1
+    judge_reasoning_fallback: true
+    panel_reasoning_fallback: true
+    panel:
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: deepseek-ai/DeepSeek-V4-Pro
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+
+enforce_client_sampling: false
+debug: false
+request_timeout_sec: 3600
+seed: 42

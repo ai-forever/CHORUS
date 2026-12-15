@@ -1,0 +1,5 @@
+Model,GPQA-Diamond,HumanEval+,MATH-500,MMLU-Pro-EN,MMLU-RU,BFCL-v4,IFBench,τ²-bench,average of 8
+"Verifiable, small models",0.702,0.902,0.928,0.761,0.796,0.596,0.613,0.509,0.726
+"Base Colloquium, 4 models",0.742,0.933,0.914,0.761,0.735,0.515,0.327,0.525,0.682
+Qwen3.5-4B,0.677,0.793,0.892,0.781,0.742,0.565,0.303,0.540,0.662
+gpt-oss-20b,0.631,0.933,0.814,0.778,0.789,0.509,0.523,0.279,0.657

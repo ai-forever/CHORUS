@@ -1,0 +1,132 @@
+# Agentic colloquium with no CoT on service requests (HardComboEconomyServiceNoCoT): a request without tools is
+# answered by one model without reasoning (service_model); turns with tools work as in HardComboEconomyOptimized.
+# Panel: Kimi-K2.6 and DeepSeek-V4-Pro (reasoning high); judge and service_model: Kimi-K2.6.
+# Result: CoworkBench: 57.6% (Kimi-K2.6: 56.1%, DeepSeek-V4-Pro: 53.5%).
+# Hardware: 2 nodes × 8×H200 (one model per node).
+#
+# Run: python -m colloquium.serve --config colloquium/configs/local/h200/hard_economy_service_nocot.yaml --port 8000
+# Multi-node launch: see colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumHardSwarm
+servers:
+- model_path: deepseek-ai/DeepSeek-V4-Pro
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.95
+  max_model_len: 131072
+  trust_remote_code: true
+  reasoning_parser: deepseek_v4
+  tool_call_parser: deepseek_v4
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    tokenizer-mode: deepseek_v4
+    enable-expert-parallel: true
+    kv-cache-dtype: fp8
+    block-size: 256
+    compilation-config:
+      mode: 0
+      cudagraph_mode: FULL_DECODE_ONLY
+    no-enable-flashinfer-autotune: true
+    max-num-seqs: 32
+    speculative-config:
+      method: mtp
+      num_speculative_tokens: 2
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '5400'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        thinking: true
+        reasoning_effort: high
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        thinking: false
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 8192
+- model_path: moonshotai/Kimi-K2.6
+  port: 8101
+  host: localhost
+  node_rank: 1
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_model_len: 131072
+  trust_remote_code: true
+  reasoning_parser: kimi_k2
+  tool_call_parser: kimi_k2
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    kv-cache-dtype: fp8
+    mm-encoder-tp-mode: data
+    max-num-batched-tokens: 4096
+    max-num-seqs: 16
+    max-cudagraph-capture-size: 16
+    compilation-config:
+      pass_config:
+        fuse_allreduce_rms: false
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_DISABLE_SHARED_EXPERTS_STREAM: '1'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        thinking: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+    'off':
+      chat_template_kwargs:
+        thinking: false
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        max_tokens: 32768
+
+roles:
+  judge: moonshotai/Kimi-K2.6
+
+service_model: moonshotai/Kimi-K2.6
+combo_review_min_args_chars: 2000
+routes:
+  complex:
+    policy: HardComboEconomyServiceNoCoT
+    prompt_version: hard_v2
+    agent_prompt_version: agent_hard_v1
+    judge_reasoning_fallback: true
+    panel_reasoning_fallback: true
+    panel:
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: deepseek-ai/DeepSeek-V4-Pro
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+
+enforce_client_sampling: false
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 5400
+watchdog_slow_health_strikes: 40
+seed: 42

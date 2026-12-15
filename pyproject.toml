@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chorus"
+version = "0.1.0"
+description = "CHORUS framework for LLM orchestration and request routing"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+    "pyyaml>=6.0",
+    "pydantic>=2.6",
+    "httpx>=0.25",
+    "openai>=1.40",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+local = ["vllm>=0.26"]
+router = [
+    "torch>=2.11",
+    "transformers==5.20.2",
+    "safetensors==0.8.0",
+    "flash-linear-attention==0.6.0",
+]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["colloquium*", "router*"]
+
+[tool.setuptools.package-data]
+colloquium = ["configs/**/*.yaml", "prompts/**/*.md", "prompts/**/*.json", "configs/local/vllm_patches/*.py"]
+router = ["config/*.json", "examples/*.jsonl", "LICENSE-clef-flash", "hf/Dockerfile", "hf/*.yml", "hf/*.txt", "hf/*.md", "vllm/*.sh", "vllm/*.md", "vllm/Dockerfile", "vllm/*.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["colloquium/tests/static"]

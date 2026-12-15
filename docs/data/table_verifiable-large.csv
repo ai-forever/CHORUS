@@ -1,0 +1,6 @@
+Model,GPQA-Diamond,HumanEval+,MATH-500,MMLU-Pro-EN,MMLU-RU,BFCL-v4,IFBench,average of 7
+"Verifiable, 1 in the panel",0.854,0.945,0.960,0.866,0.911,0.770,0.740,0.864
+"Verifiable, 3 in the panel",0.889,0.957,0.934,0.867,0.905,0.757,0.690,0.857
+"Full Colloquium, 4 in the panel",0.914,0.951,0.966,0.882,0.907,0.745,0.717,0.869
+Qwen3.5-397B,0.848,0.945,0.952,0.876,0.919,0.746,0.630,0.845
+GLM-5.2,0.803,0.951,0.752,0.872,0.917,0.762,0.703,0.823

@@ -1,0 +1,5 @@
+Policy,Panel and purpose,Metric,Colloquium,Best single model from the panel
+Full Colloquium,All 4 models. Best scores on single-step benchmarks.,Mean over 7 benchmarks¹,0.869,0.845 Qwen3.5-397B
+Structured,Domain experts. Selecting models by domain saves compute.,"1 expert, mean over 8²",0.680,Full pool unavailable
+Verifiable,Domain experts. Best single-step scores with small models (up to 4B active parameters).,Mean over 8 benchmarks²,0.726,0.662 Qwen3.5-4B
+Hard,All models at maximum reasoning effort. Best results on agentic tasks.,CoworkBench tasks solved³,79.2%,77.7% both models

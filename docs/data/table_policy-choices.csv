@@ -1,0 +1,4 @@
+How a policy builds an answer. Question,Options
+Who is on the panel?,all models · domain experts assigned in advance · one expert
+What does the judge do?,a full review of the answers · only looks for errors · picks the agent's next step
+Who writes the answer?,the writer rewrites the answer · the expert's answer goes as is · the judge answers itself

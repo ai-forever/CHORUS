@@ -1,0 +1,209 @@
+# Domain experts on large models (StructuredPanelSelector + FullColloquiumPolicy): the expert selector detects the domain,
+# the panel is 4 models in the order set for that domain in domain_rankings_large_structured.json.
+# Panel: GLM-5.2, Qwen3.5-397B, Kimi-K2.6, MiniMax-M3. ComplexityClassifier and writer: GLM-5.2; judge and expert selector: Qwen3.5-397B.
+# Result: 7 open benchmarks (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench), reasoning mode: average 0.855.
+# Via the OpenRouter API: same models, prompts and sampling as local/h200; the result above was measured on own GPUs.
+#
+# Run: export OPENROUTER_API_KEY=...
+#      python -m colloquium.serve --config colloquium/configs/remote/structured_large.yaml --port 8000
+
+swarm_class: colloquium.ColloquiumSwarm
+model_backend: remote_api
+remote_api:
+  base_url: https://openrouter.ai/api/v1
+  api_key: ${OPENROUTER_API_KEY}
+  headers:
+    X-Title: chorus
+  session:
+    headers:
+    - x-session-id
+    body_fields:
+    - session_id
+
+servers:
+- model_path: z-ai/glm-5.2
+  model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: qwen/qwen3.5-397b-a17b
+  model_key: Qwen/Qwen3.5-397B-A17B-FP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: moonshotai/kimi-k2.6
+  model_key: moonshotai/Kimi-K2.6
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: minimax/minimax-m3
+  model_key: MiniMaxAI/MiniMax-M3-MXFP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+
+roles:
+  complexity_classifier: QuantTrio/GLM-5.2-Int4-Int8Mix
+  judge: Qwen/Qwen3.5-397B-A17B-FP8
+  writer: QuantTrio/GLM-5.2-Int4-Int8Mix
+
+panel_selector:
+  selector_class: StructuredPanelSelector
+  model_key: Qwen/Qwen3.5-397B-A17B-FP8
+  candidate_count: 4
+  selected_count: 4
+  emit_verifiability: false
+  prompt_version: v3
+  domain_rankings_file: domain_rankings_large_structured.json
+  sampling:
+    max_tokens: 8192
+    temperature: 0.7
+    top_p: 0.3
+    repetition_penalty: 1.1
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+complexity_classifier_task_type: true
+routes:
+  trivial:
+    policy: TrivialPolicy
+    prompt_version: null
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  simple:
+    policy: FullColloquiumPolicy
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v6
+    writer_prompt_version: simple_v6
+    writer_cot: 'on'
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    panel_guided_json: false
+    panel_tool_calls_as_text: true
+    judge_guided_json: false
+    judge_salvage_truncated_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  complex:
+    policy: FullColloquiumPolicy
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: v6
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    panel_guided_json: true
+    panel_tool_calls_as_text: true
+    judge_guided_json: true
+    judge_salvage_truncated_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+
+enforce_client_sampling: false
+debug: false
+request_timeout_sec: 3600
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512
