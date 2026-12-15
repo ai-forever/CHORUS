@@ -1,0 +1,27 @@
+# Запуск из корня репозитория:  docker compose -f router/hf/docker-compose.yml up -d --build
+services:
+  router:
+    build:
+      context: ../..
+      dockerfile: router/hf/Dockerfile
+      args:
+        TORCH_CUDA: cu130  # драйвер NVIDIA >= 580
+    image: chorus-router:latest
+    ports:
+      - "${ROUTER_PORT:-8001}:8000"
+    volumes:
+      - ${ROUTER_CHECKPOINT_HOST:-../../checkpoints/chorus-router}:/app/checkpoints/chorus-router:ro
+      # порог и имена моделей можно менять без пересборки образа
+      - ../../router/config:/app/router/config:ro
+    environment:
+      ROUTER_DEVICE: cuda      # cpu — без GPU (медленно, только для проверки)
+      ROUTER_DTYPE: bfloat16
+      ROUTER_BATCH_SIZE: "8"   # задач за один проход модели
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

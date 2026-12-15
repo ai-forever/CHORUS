@@ -1,0 +1,86 @@
+{
+  "en": [
+    {
+      "domain": "science_qa",
+      "user": "A photon scatters off an electron at rest and its wavelength increases by 0.0024 nm. Estimate the scattering angle and briefly justify the physics.",
+      "hint": "Hard STEM / physics reasoning, not a programming task."
+    },
+    {
+      "domain": "code",
+      "user": "Write a Python function that merges two sorted lists into one sorted list without calling the built-in sort.",
+      "hint": "Main need is code generation / programming."
+    },
+    {
+      "domain": "math",
+      "user": "Find all positive integers n such that n^2 + n + 1 divides n^3 - 1. Show the derivation.",
+      "hint": "Pure mathematics / contest-style problem solving."
+    },
+    {
+      "domain": "english_knowledge",
+      "user": "What were the main causes of the 1973 oil crisis, and how did it affect Western economies?",
+      "hint": "English factual / professional knowledge QA without heavy format constraints."
+    },
+    {
+      "domain": "russian_knowledge",
+      "user": "Кто написал роман «Мастер и Маргарита» и в каком году он был впервые полностью опубликован в СССР?",
+      "hint": "Russian-language knowledge / Russian-heavy factual QA."
+    },
+    {
+      "domain": "function_calling",
+      "user": "What is the weather in Tokyo right now? Call the available weather tool with city=Tokyo and units=metric.",
+      "hint": "Needs a tool/API/function call, not free-form guessing."
+    },
+    {
+      "domain": "instructive_task",
+      "user": "Answer briefly. Include keyword nebula exactly twice and keyword labyrinth exactly five times in your response. Question: What is photosynthesis?",
+      "hint": "Dominated by explicit constraints / keyword counts / format rules (IF-style)."
+    },
+    {
+      "domain": "multi_turn_agents",
+      "user": "You are an airline agent. Look up reservation AB12, check change fees, and propose alternative flights over the next turns with tools.",
+      "hint": "Multi-step agent workflow with state/tools across turns."
+    }
+  ],
+  "ru": [
+    {
+      "domain": "science_qa",
+      "user": "Фотон рассеивается на покоящемся электроне, длина волны растёт на 0.0024 нм. Оцени угол рассеяния и кратко обоснуй физику.",
+      "hint": "Сложное STEM / физическое рассуждение, не программирование."
+    },
+    {
+      "domain": "code",
+      "user": "Напиши функцию на Python, которая сливает два отсортированных списка в один без вызова встроенной сортировки.",
+      "hint": "Главная потребность — генерация кода / программирование."
+    },
+    {
+      "domain": "math",
+      "user": "Найди все натуральные n, такие что n^2 + n + 1 делит n^3 - 1. Приведи вывод.",
+      "hint": "Чистая математика / олимпиадная задача."
+    },
+    {
+      "domain": "english_knowledge",
+      "user": "What were the main causes of the 1973 oil crisis, and how did it affect Western economies?",
+      "hint": "Фактический QA на английском без жёстких форматных ограничений."
+    },
+    {
+      "domain": "russian_knowledge",
+      "user": "Кто написал роман «Мастер и Маргарита» и в каком году он был впервые полностью опубликован в СССР?",
+      "hint": "Русскоязычные знания / русскоязычный фактический QA."
+    },
+    {
+      "domain": "function_calling",
+      "user": "Какая сейчас погода в Токио? Вызови доступный weather tool с city=Tokyo и units=metric.",
+      "hint": "Нужен вызов инструмента/API, а не догадка."
+    },
+    {
+      "domain": "instructive_task",
+      "user": "Ответь кратко. Включи слово nebula ровно два раза и слово labyrinth ровно пять раз. Вопрос: что такое фотосинтез?",
+      "hint": "Доминируют явные ограничения / счётчики слов / формат (IF-стиль)."
+    },
+    {
+      "domain": "multi_turn_agents",
+      "user": "Ты агент авиакомпании. Найди бронь AB12, проверь комиссии за изменение и предложи альтернативные рейсы за несколько шагов с инструментами.",
+      "hint": "Многошаговый агентный сценарий с состоянием/инструментами."
+    }
+  ]
+}

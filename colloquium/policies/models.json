@@ -1,0 +1,1225 @@
+{
+  "as_of": "2026-12-04",
+  "clusters": {
+    "device": "total ≤ 4B",
+    "small": "active ≤ 4B, total > 4B",
+    "medium": "active > 4B, total ≤ 12B",
+    "big": "4B < active < 17B, total > 12B",
+    "large": "17B ≤ active ≤ 27B",
+    "huge": "active > 27B",
+    "frontier": "open-weight quality comparison across sizes"
+  },
+  "models": {
+    "IFM/K2-Horizon-3.7B": {
+      "cluster": "small",
+      "active_b": 3.7,
+      "total_b": 5.058,
+      "weights": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+      "size_note": "3.7B core; 5.058B checkpoint tensors including embeddings.",
+      "size_source": "https://huggingface.co/IFM/K2-Horizon-3.7B",
+      "checkpoint_inventory": "https://huggingface.co/api/models/IFM/K2-Horizon-3.7B?expand=safetensors"
+    },
+    "IFM/K2-Horizon-375B-A23B": {
+      "cluster": "large",
+      "active_b": 23,
+      "total_b": 375,
+      "weights": "https://huggingface.co/IFM/K2-Horizon-375B-A23B",
+      "size_source": "https://huggingface.co/IFM/K2-Horizon-375B-A23B"
+    },
+    "IFM/K2-Horizon-7B": {
+      "cluster": "medium",
+      "active_b": 7,
+      "total_b": 8.999,
+      "weights": "https://huggingface.co/IFM/K2-Horizon-7B",
+      "size_note": "7B core; approximately 9B checkpoint tensors.",
+      "size_source": "https://huggingface.co/IFM/K2-Horizon-7B",
+      "checkpoint_inventory": "https://huggingface.co/api/models/IFM/K2-Horizon-7B?expand=safetensors"
+    },
+    "IFM/K2-Horizon-MoVA-36B-A4B": {
+      "cluster": "small",
+      "active_b": 4,
+      "total_b": 36,
+      "weights": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B",
+      "size_source": "https://huggingface.co/IFM/K2-Horizon-MoVA-36B-A4B"
+    },
+    "LiquidAI/LFM2.5-2.6B": {
+      "cluster": "device",
+      "active_b": 2.6,
+      "total_b": 2.697,
+      "weights": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+      "size_source": "https://huggingface.co/LiquidAI/LFM2.5-2.6B"
+    },
+    "MiniMaxAI/MiniMax-M3": {
+      "cluster": "large",
+      "active_b": 23,
+      "total_b": 428,
+      "weights": "https://huggingface.co/MiniMaxAI/MiniMax-M3",
+      "size_source": "https://huggingface.co/MiniMaxAI/MiniMax-M3"
+    },
+    "Qwen/Qwen3-235B-A22B-Instruct-2507": {
+      "cluster": "large",
+      "active_b": 22,
+      "total_b": 235,
+      "weights": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+      "size_source": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507"
+    },
+    "Qwen/Qwen3.5-122B-A10B": {
+      "cluster": "big",
+      "active_b": 10,
+      "total_b": 122,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B"
+    },
+    "Qwen/Qwen3.5-27B": {
+      "cluster": "large",
+      "active_b": 27,
+      "total_b": 27,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-27B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-27B"
+    },
+    "Qwen/Qwen3.5-2B": {
+      "cluster": "device",
+      "active_b": 2,
+      "total_b": 2.3,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-2B"
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+      "cluster": "small",
+      "active_b": 3,
+      "total_b": 35,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B"
+    },
+    "Qwen/Qwen3.5-397B-A17B": {
+      "cluster": "large",
+      "active_b": 17,
+      "total_b": 397,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-397B-A17B"
+    },
+    "Qwen/Qwen3.5-9B": {
+      "cluster": "medium",
+      "active_b": 9,
+      "total_b": 9.7,
+      "weights": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "size_note": "9B nominal text backbone; full checkpoint size as tabulated by Liquid AI.",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "checkpoint_inventory": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B?expand=safetensors"
+    },
+    "Qwen/Qwen3.6-27B": {
+      "cluster": "large",
+      "active_b": 27,
+      "total_b": 27,
+      "weights": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "size_note": "Nominal 27B active text backbone; full multimodal checkpoint includes additional tensors.",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.6-27B"
+    },
+    "Qwen/Qwen3.6-35B-A3B": {
+      "cluster": "small",
+      "active_b": 3,
+      "total_b": 35,
+      "weights": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B"
+    },
+    "Qwen/Qwen3.8-2.4T-A95B": {
+      "cluster": "huge",
+      "active_b": 95,
+      "total_b": 2400,
+      "weights": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B"
+    },
+    "Qwen/Qwen3.8-27B": {
+      "cluster": "large",
+      "active_b": 27,
+      "total_b": 27,
+      "weights": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "size_note": "Nominal 27B active text backbone; full multimodal checkpoint includes additional tensors.",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.8-27B"
+    },
+    "Qwen/Qwen3.8-Flash-Next": {
+      "cluster": "big",
+      "active_b": 6,
+      "total_b": 180,
+      "weights": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
+      "size_note": "125B backbone plus 51B n-gram embeddings and 4B MTP.",
+      "size_source": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+    },
+    "RefalMachine/ruadapt_qwen2.5_3B_ext_u48_instruct_v4": {
+      "cluster": "device",
+      "active_b": 3.076,
+      "total_b": 3.076,
+      "weights": "https://huggingface.co/RefalMachine/ruadapt_qwen2.5_3B_ext_u48_instruct_v4",
+      "size_source": "https://huggingface.co/RefalMachine/ruadapt_qwen2.5_3B_ext_u48_instruct_v4/blob/4b2122a50af59fcd878839bd77f63c104cfe5ab7/README.md"
+    },
+    "Spreadsheet-RL/Spreadsheet-RL-8B": {
+      "cluster": "medium",
+      "active_b": 8.191,
+      "total_b": 8.191,
+      "weights": "https://huggingface.co/Spreadsheet-RL/Spreadsheet-RL-8B",
+      "size_source": "https://huggingface.co/Spreadsheet-RL/Spreadsheet-RL-8B/blob/bf4b3fcf4e0445635e8a206bcd5a0a14a480f146/README.md"
+    },
+    "alibaba-pai/SearchQwen2.5-3B": {
+      "cluster": "device",
+      "active_b": 3.09,
+      "total_b": 3.397,
+      "weights": "https://huggingface.co/alibaba-pai/SearchQwen2.5-3B",
+      "size_source": "https://huggingface.co/alibaba-pai/SearchQwen2.5-3B/blob/b24058c615338f899ee24d04b0465c0a0fa11aea/README.md"
+    },
+    "ay2r/sqlforge-3b": {
+      "cluster": "device",
+      "active_b": 3.086,
+      "total_b": 3.086,
+      "weights": "https://huggingface.co/ay2r/sqlforge-3b",
+      "size_source": "https://huggingface.co/ay2r/sqlforge-3b/blob/c50d928df42c19d3d3d991503645177e2f3ab7ea/README.md"
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash": {
+      "cluster": "big",
+      "active_b": 16,
+      "total_b": 552,
+      "weights": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "size_note": "552B backbone; 8B active prefill, 16B decode. See card for Engram and serving footprint.",
+      "size_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+      "cluster": "big",
+      "active_b": 16,
+      "total_b": 552,
+      "weights": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "size_note": "Minor update of V4.1 Flash; backbone and decode counts from the parent card.",
+      "size_source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    },
+    "ibm-granite/granite-4.2-3b": {
+      "cluster": "device",
+      "active_b": 3,
+      "total_b": 3.66,
+      "weights": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+      "size_note": "Nominal 3B dense family; 3.660B checkpoint tensors.",
+      "size_source": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+      "checkpoint_inventory": "https://huggingface.co/api/models/ibm-granite/granite-4.2-3b?expand=safetensors"
+    },
+    "ibm-granite/granite-4.2-8b": {
+      "cluster": "medium",
+      "active_b": 8,
+      "total_b": 8.0,
+      "weights": "https://huggingface.co/ibm-granite/granite-4.2-8b",
+      "size_source": "https://huggingface.co/ibm-granite/granite-4.2-8b"
+    },
+    "moonshotai/Kimi-K3": {
+      "cluster": "huge",
+      "active_b": 104,
+      "total_b": 2800,
+      "weights": "https://huggingface.co/moonshotai/Kimi-K3",
+      "size_source": "https://huggingface.co/moonshotai/Kimi-K3"
+    },
+    "moonshotai/Kimi-K3.1-Pro": {
+      "cluster": "huge",
+      "active_b": 104,
+      "total_b": 2800,
+      "weights": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "size_source": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16": {
+      "cluster": "small",
+      "active_b": 4,
+      "total_b": 8,
+      "weights": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "size_note": "Effective parameter count reported by NVIDIA.",
+      "size_source": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16"
+    },
+    "thinkingmachines/Inkling": {
+      "cluster": "huge",
+      "active_b": 41,
+      "total_b": 975,
+      "weights": "https://huggingface.co/thinkingmachines/Inkling",
+      "size_source": "https://huggingface.co/thinkingmachines/Inkling"
+    },
+    "zai-org/GLM-4.6": {
+      "cluster": "huge",
+      "active_b": 32,
+      "total_b": 357,
+      "weights": "https://huggingface.co/zai-org/GLM-4.6",
+      "size_source": "https://huggingface.co/zai-org/GLM-4.6"
+    },
+    "zai-org/GLM-5.1": {
+      "cluster": "huge",
+      "active_b": 40,
+      "total_b": 754,
+      "weights": "https://huggingface.co/zai-org/GLM-5.1",
+      "size_source": "https://huggingface.co/zai-org/GLM-5.1/blob/26e1bd6e011feb778d25ae34b09b07074139d92d/README.md"
+    },
+    "zai-org/GLM-5.2": {
+      "cluster": "huge",
+      "active_b": 40,
+      "total_b": 753,
+      "weights": "https://huggingface.co/zai-org/GLM-5.2",
+      "size_source": "https://huggingface.co/zai-org/GLM-5.2"
+    }
+  },
+  "sources": {
+    "aa": "https://artificialanalysis.ai/models/comparisons/kimi-k3-1-pro-vs-glm-5-3",
+    "IFM/K2-Horizon-3.7B": "https://huggingface.co/IFM/K2-Horizon-3.7B/blob/364e884e27fad049a325b9246902a28d25f2da11/README.md",
+    "LiquidAI/LFM2.5-2.6B": "https://huggingface.co/LiquidAI/LFM2.5-2.6B/blob/7141b56cd4650af95c7c7b86983443aed050c96a/README.md",
+    "Qwen/Qwen3.6-35B-A3B": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/345d467b117d1fd5eda9b879a5988de9ae5f47a7/README.md",
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/blob/49843eed8db1f1c616c47af75cfd36e07aec0667/README.md",
+    "Qwen/Qwen3.5-122B-A10B": "https://huggingface.co/Qwen/Qwen3.5-122B-A10B/blob/dc4d348443bc740c68e2d77492492c11606384d5/README.md",
+    "llm-jp/llm-jp-4-vl-9b": "https://huggingface.co/llm-jp/llm-jp-4-vl-9b/blob/c96a6b156bb6087c04f192fb2a6bdb2889aff30b/README.md",
+    "IFM/K2-Horizon-7B": "https://huggingface.co/IFM/K2-Horizon-7B/blob/4e551ff236eed827690a6804b6d360135347a835/README.md",
+    "Qwen/Qwen3.8-Flash-Next": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+    "deepseek-ai/DeepSeek-V4.1-Flash": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/README.md",
+    "Qwen/Qwen3.8-27B": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md",
+    "IFM/K2-Horizon-375B-A23B": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/7a17b47a74b9371e71ed64b4080192e01caa6174/README.md",
+    "Qwen/Qwen3.6-27B": "https://huggingface.co/Qwen/Qwen3.6-27B/blob/1cda14dd71a3f47115850eb790f416f165da1cb5/README.md",
+    "moonshotai/Kimi-K3.1-Pro": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+    "bfcl": "https://gorilla.cs.berkeley.edu/data_overall.csv",
+    "ifm34": "https://arxiv.org/pdf/2611.21003v1#page=108",
+    "ifm32": "https://arxiv.org/pdf/2611.21003v1#page=106",
+    "aa_flash": "https://artificialanalysis.ai/models/comparisons/deepseek-v4-1-flash-1017-vs-qwen3-8-flash-next",
+    "Qwen/Qwen3.5-2B": "https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/README.md",
+    "Qwen/Qwen3.8-2.4T-A95B": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md",
+    "zai-org/GLM-5.2": "https://huggingface.co/zai-org/GLM-5.2/blob/cf457fa734ab149ffef225f80893eb38c6ff5cdc/README.md",
+    "zai-org/GLM-5.3": "https://huggingface.co/zai-org/GLM-5.3/blob/ba32f8c19c8738e2c57c71798c601d477a7bf844/README.md",
+    "mera_11852": "https://mera.a-ai.ru/ru/text/submits/11852",
+    "mera_16169": "https://mera.a-ai.ru/ru/text/submits/16169",
+    "mera_16173": "https://mera.a-ai.ru/ru/text/submits/16173",
+    "mera_16044": "https://mera.a-ai.ru/ru/text/submits/16044",
+    "ibm-granite/granite-4.2-8b": "https://huggingface.co/ibm-granite/granite-4.2-8b/blob/a7042144125ce5ae64f89610e8289647fc000b9a/README.md",
+    "ay2r/sqlforge-3b": "https://huggingface.co/ay2r/sqlforge-3b/blob/c50d928df42c19d3d3d991503645177e2f3ab7ea/README.md",
+    "Spreadsheet-RL/Spreadsheet-RL-8B": "https://huggingface.co/Spreadsheet-RL/Spreadsheet-RL-8B/blob/bf4b3fcf4e0445635e8a206bcd5a0a14a480f146/README.md",
+    "alibaba-pai/SearchQwen2.5-3B": "https://huggingface.co/alibaba-pai/SearchQwen2.5-3B/blob/b24058c615338f899ee24d04b0465c0a0fa11aea/README.md",
+    "Qwen/Qwen3.5-9B": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/3770784d47152821ff8b46455b3abc794854235b/README.md",
+    "mera_16144": "https://mera.a-ai.ru/ru/text/submits/16144",
+    "mera_16171": "https://mera.a-ai.ru/ru/text/submits/16171"
+  },
+  "domains": {
+    "average_quality": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "mean: GPQA Diamond Graduate-level science QA / HMMT Feb 2026 Competition mathematics / SciCode Scientific coding / BFCL v4 Function calling / SWE-bench Verified Software engineering / Terminal-Bench 2.1 Agentic terminal use",
+        "score": 39.15,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 24.117
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "mean: GPQA / LiveCodeBench v6 / AIME26 / MMLU-Pro / TAU3-Bench / SWE-bench Verified / Terminal-Bench 2.0 / SkillsBench Avg5 / Claw-Eval Avg",
+        "score": 70.422,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 64.922,
+          "Gemma4-26BA4B": 56.889
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "mean: BFCL v4 / SWE-bench Verified / Terminal-Bench 2.1 / SciCode / LiveCodeBench v6 / HLE (without tools) / GPQA Diamond / AA-LCR / AIME 2026 / HMMT Feb 2026",
+        "score": 62.14,
+        "source": "ifm34",
+        "comparison": {
+          "Qwen/Qwen3.5-9B": 55.33,
+          "Gemma 4 12B": 52.4,
+          "ibm-granite/granite-4.2-8b": 49.13
+        }
+      },
+      "big": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "benchmark": "Artificial Analysis Intelligence Index v5.0.2 (index points)",
+        "score": 32,
+        "source": "aa_flash",
+        "comparison": {
+          "Qwen/Qwen3.8-Flash-Next": 28
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "mean: Scientific reasoning GPQA Diamond / Instruction following IFBench / Competitive coding LiveCodeBench v6 / Long-horizon office work CoWorkBench / Agentic coding SWE-bench Pro / Agentic terminal coding Terminal Bench 2.1 (Terminus) / Multidisciplinary reasoning HLE",
+        "score": 70.743,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 63.243
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Artificial Analysis Intelligence Index v5.0.2 (index points)",
+        "score": 47,
+        "source": "aa",
+        "comparison": {
+          "GLM-5.3 (Max)": 32
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Artificial Analysis Intelligence Index v5.0.2 (index points)",
+        "score": 47,
+        "source": "aa",
+        "comparison": {
+          "GLM-5.3 (Max)": 32
+        }
+      }
+    },
+    "science_qa": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "GPQA Diamond Graduate-level science QA",
+        "score": 55.9,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 51.3
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "GPQA",
+        "score": 86.0,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 84.2,
+          "Gemma4-26BA4B": 82.3
+        }
+      },
+      "medium": {
+        "model": "Qwen/Qwen3.5-9B",
+        "benchmark": "GPQA (198)",
+        "score": 82.8,
+        "source": "llm-jp/llm-jp-4-vl-9b",
+        "comparison": {
+          "Gemma-4-12B": 73.4
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "benchmark": "Scientific reasoning GPQA Diamond",
+        "score": 91.7,
+        "source": "Qwen/Qwen3.8-Flash-Next",
+        "comparison": {
+          "DeepSeek-V4-Flash-0731": 90.8
+        }
+      },
+      "large": {
+        "model": "MiniMaxAI/MiniMax-M3",
+        "benchmark": "GPQA Diamond Graduate-level science QA",
+        "score": 92.9,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "IFM/K2-Horizon-375B-A23B": 87.3
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "GPQA-Diamond",
+        "score": 94.2,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 91.7,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 92.2
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "GPQA-Diamond",
+        "score": 94.2,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 91.7,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 92.2
+        }
+      }
+    },
+    "code": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "SciCode Scientific coding",
+        "score": 24.9,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 16.4
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "LiveCodeBench v6",
+        "score": 80.4,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 74.6,
+          "Gemma4-26BA4B": 77.1
+        }
+      },
+      "medium": {
+        "model": "ibm-granite/granite-4.2-8b",
+        "benchmark": "LiveCodeBench v6",
+        "score": 73.2,
+        "source": "ifm34",
+        "comparison": {
+          "IFM/K2-Horizon-7B": 72.7,
+          "Qwen/Qwen3.5-9B": 65.6,
+          "Gemma 4 12B": 72
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "benchmark": "Competitive coding LiveCodeBench v6",
+        "score": 91.9,
+        "source": "Qwen/Qwen3.8-Flash-Next",
+        "comparison": {
+          "DeepSeek-V4-Flash-0731": 90.6
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "Competitive coding LiveCodeBench v6",
+        "score": 90.3,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 83.9
+        }
+      },
+      "huge": {
+        "model": "zai-org/GLM-5.2",
+        "benchmark": "SciCode",
+        "score": 50.5,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "Inkling (xhigh)": 46.1,
+          "Nemotron 3 Ultra": 39.9
+        }
+      },
+      "frontier": {
+        "model": "zai-org/GLM-5.2",
+        "benchmark": "SciCode",
+        "score": 50.5,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "Inkling (xhigh)": 46.1,
+          "Nemotron 3 Ultra": 39.9
+        }
+      }
+    },
+    "math": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "HMMT Feb 2026 Competition mathematics",
+        "score": 57.2,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 34.7
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "AIME26",
+        "score": 92.7,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 91.0,
+          "Gemma4-26BA4B": 88.3
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "HMMT Feb 2026 Competition mathematics",
+        "score": 77.8,
+        "source": "IFM/K2-Horizon-7B",
+        "comparison": {
+          "Gemma 4-12B": 63.1,
+          "Qwen3.5-9B": 65.7,
+          "Granite 4.2-8B": 66.5
+        }
+      },
+      "big": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "benchmark": "MathArena Apex pass@1",
+        "score": 65.6,
+        "source": "deepseek-ai/DeepSeek-V4.1-Flash",
+        "comparison": {
+          "DeepSeek-V4-Flash": 58.6
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.6-27B",
+        "benchmark": "AIME26",
+        "score": 94.1,
+        "source": "Qwen/Qwen3.6-27B",
+        "comparison": {
+          "Qwen/Qwen3.5-397B-A17B": 93.3
+        }
+      },
+      "huge": {
+        "model": "zai-org/GLM-5.2",
+        "benchmark": "AIME 2026",
+        "score": 99.2,
+        "source": "zai-org/GLM-5.2",
+        "comparison": {
+          "GLM-5.1": 95.3,
+          "DeepSeek-V4-Pro": 94.6
+        }
+      },
+      "frontier": {
+        "model": "zai-org/GLM-5.2",
+        "benchmark": "AIME 2026",
+        "score": 99.2,
+        "source": "zai-org/GLM-5.2",
+        "comparison": {
+          "GLM-5.1": 95.3,
+          "DeepSeek-V4-Pro": 94.6
+        }
+      }
+    },
+    "english_knowledge": {
+      "device": {
+        "model": "Qwen/Qwen3.5-2B",
+        "benchmark": "MMLU-Pro (thinking)",
+        "score": 66.5,
+        "source": "Qwen/Qwen3.5-2B",
+        "comparison": {
+          "Qwen3-1.7B": 56.5
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.5-35B-A3B",
+        "benchmark": "MMLU-Pro",
+        "score": 85.3,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.6-35B-A3B": 85.2,
+          "Gemma4-26BA4B": 82.6
+        }
+      },
+      "medium": {
+        "model": "Qwen/Qwen3.5-9B",
+        "benchmark": "MMLU-Redux",
+        "score": 92.1,
+        "source": "llm-jp/llm-jp-4-vl-9b",
+        "comparison": {
+          "Gemma-4-12B": 91.2
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.5-122B-A10B",
+        "benchmark": "MMLU-Pro",
+        "score": 86.7,
+        "source": "Qwen/Qwen3.5-122B-A10B",
+        "comparison": {
+          "gpt-oss-120b": 80.8
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.5-397B-A17B",
+        "benchmark": "MMLU-Pro",
+        "score": 87.8,
+        "source": "Qwen/Qwen3.6-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 86.2
+        }
+      },
+      "huge": {
+        "model": "thinkingmachines/Inkling",
+        "benchmark": "AA-Omniscience Accuracy",
+        "score": 42,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "GLM-5.2": 24,
+          "Nemotron 3 Ultra": 23
+        }
+      },
+      "frontier": {
+        "model": "thinkingmachines/Inkling",
+        "benchmark": "AA-Omniscience Accuracy",
+        "score": 42,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "GLM-5.2": 24,
+          "Nemotron 3 Ultra": 23
+        }
+      }
+    },
+    "russian_knowledge": {
+      "device": {
+        "model": "RefalMachine/ruadapt_qwen2.5_3B_ext_u48_instruct_v4",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 53.3,
+        "source": "mera_11852",
+        "comparison": {
+          "Qwen2.5-3B-Instruct": 51.6,
+          "Qwen3.5-2B": 46.7
+        },
+        "comparison_links": {
+          "Qwen2.5-3B-Instruct": "https://mera.a-ai.ru/ru/text/submits/12048",
+          "Qwen3.5-2B": "https://mera.a-ai.ru/ru/text/submits/16157"
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 87.2,
+        "source": "mera_16144",
+        "comparison": {
+          "Qwen3.5-35B-A3B": 86.7
+        },
+        "comparison_links": {
+          "Qwen3.5-35B-A3B": "https://mera.a-ai.ru/ru/text/submits/16172"
+        }
+      },
+      "medium": {
+        "model": "Qwen/Qwen3.5-9B",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 82.7,
+        "source": "mera_16169",
+        "comparison": {
+          "Qwen3-8B": 71.1
+        },
+        "comparison_links": {
+          "Qwen3-8B": "https://mera.a-ai.ru/ru/text/submits/15734"
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.5-122B-A10B",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 88.7,
+        "source": "mera_16173",
+        "comparison": {
+          "Qwen3-14B": 77.6,
+          "DeepSeek-V4-Flash": 81.6
+        },
+        "comparison_links": {
+          "Qwen3-14B": "https://mera.a-ai.ru/ru/text/submits/15719",
+          "DeepSeek-V4-Flash": "https://mera.a-ai.ru/ru/text/submits/16446"
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.5-27B",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 89.0,
+        "source": "mera_16171",
+        "comparison": {
+          "Qwen3.6-27B": 88.6,
+          "Qwen3-235B-A22B-Thinking-2507": 86.1
+        },
+        "comparison_links": {
+          "Qwen3.6-27B": "https://mera.a-ai.ru/ru/text/submits/16212",
+          "Qwen3-235B-A22B-Thinking-2507": "https://mera.a-ai.ru/ru/text/submits/15746"
+        }
+      },
+      "huge": {
+        "model": "zai-org/GLM-5.1",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 90.7,
+        "source": "mera_16044",
+        "comparison": {
+          "Kimi-K2.5": 88.9,
+          "DeepSeek-V4-Pro": 81.6
+        },
+        "comparison_links": {
+          "Kimi-K2.5": "https://mera.a-ai.ru/ru/text/submits/16001",
+          "DeepSeek-V4-Pro": "https://mera.a-ai.ru/ru/text/submits/16545"
+        }
+      },
+      "frontier": {
+        "model": "zai-org/GLM-5.1",
+        "benchmark": "MERA ruMMLU (generative scoring)",
+        "score": 90.7,
+        "source": "mera_16044",
+        "comparison": {
+          "Qwen3.5-27B": 89.0,
+          "Kimi-K2.5": 88.9
+        },
+        "comparison_links": {
+          "Qwen3.5-27B": "https://mera.a-ai.ru/ru/text/submits/16171",
+          "Kimi-K2.5": "https://mera.a-ai.ru/ru/text/submits/16001"
+        }
+      }
+    },
+    "function_calling": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "BFCL v4 Function calling",
+        "score": 50.8,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 36.8
+        }
+      },
+      "small": {
+        "model": "IFM/K2-Horizon-3.7B",
+        "benchmark": "BFCL v4",
+        "score": 64.6,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "Qwen3.5-4B": 55.7
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "BFCL v4",
+        "score": 67,
+        "source": "ifm34",
+        "comparison": {
+          "Qwen/Qwen3.5-9B": 65.7,
+          "Gemma 4 12B": 60.5,
+          "Granite 4.2 8B": 48.4
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.5-122B-A10B",
+        "benchmark": "BFCL-V4",
+        "score": 72.2,
+        "source": "Qwen/Qwen3.5-122B-A10B",
+        "comparison": {
+          "Qwen3-235B-A22B": 54.8,
+          "Qwen3.5-27B": 68.5,
+          "Qwen3.5-35B-A3B": 67.3
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "benchmark": "BFCL V4 overall (Prompt)",
+        "score": 52.15,
+        "source": "bfcl",
+        "comparison": {
+          "Gemma-3-27b-it (Prompt)": 29.47
+        }
+      },
+      "huge": {
+        "model": "zai-org/GLM-4.6",
+        "benchmark": "BFCL V4 overall · GLM-4.6 (FC thinking)",
+        "score": 72.38,
+        "source": "bfcl",
+        "comparison": {
+          "Moonshotai-Kimi-K2-Instruct (FC)": 59.06,
+          "DeepSeek-V3.2-Exp (Prompt + Thinking)": 56.73
+        }
+      },
+      "frontier": {
+        "model": "zai-org/GLM-4.6",
+        "benchmark": "BFCL V4 overall · GLM-4.6 (FC thinking)",
+        "score": 72.38,
+        "source": "bfcl",
+        "comparison": {
+          "Moonshotai-Kimi-K2-Instruct (FC)": 59.06,
+          "DeepSeek-V3.2-Exp (Prompt + Thinking)": 56.73
+        }
+      }
+    },
+    "instructive_task": {
+      "device": {
+        "model": "LiquidAI/LFM2.5-2.6B",
+        "benchmark": "IFBench",
+        "score": 59.17,
+        "source": "LiquidAI/LFM2.5-2.6B",
+        "comparison": {
+          "Qwen3.5-4B (larger reference, 4.7B)": 48.4,
+          "Gemma 4 E4B (larger reference)": 39.24
+        }
+      },
+      "small": {
+        "model": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+        "benchmark": "IFBench BF16",
+        "score": 63.79,
+        "source": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+        "comparison": {
+          "Gemma 4 E4B BF16": 42.84,
+          "Qwen3.5-4B BF16": 58.91,
+          "Nemotron-3-Nano-4B BF16": 60.1
+        }
+      },
+      "medium": {
+        "model": "ibm-granite/granite-4.2-8b",
+        "benchmark": "IFBench (prompt)",
+        "score": 79.33,
+        "source": "ibm-granite/granite-4.2-8b",
+        "comparison": {
+          "Granite-4.2-3B": 74.33,
+          "Granite-4.2-30B": 77.17
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "benchmark": "Instruction following IFBench",
+        "score": 81.3,
+        "source": "Qwen/Qwen3.8-Flash-Next",
+        "comparison": {
+          "DeepSeek-V4-Flash-0731": 79.2
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "Instruction following IFBench",
+        "score": 79.5,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 69.1
+        }
+      },
+      "huge": {
+        "model": "Qwen/Qwen3.8-2.4T-A95B",
+        "benchmark": "IFBench",
+        "score": 82.8,
+        "source": "Qwen/Qwen3.8-2.4T-A95B",
+        "comparison": {
+          "Qwen3.7-Max": 79.1,
+          "GPT 5.6 Sol (max)": 72.7
+        }
+      },
+      "frontier": {
+        "model": "Qwen/Qwen3.8-2.4T-A95B",
+        "benchmark": "IFBench",
+        "score": 82.8,
+        "source": "Qwen/Qwen3.8-2.4T-A95B",
+        "comparison": {
+          "Qwen3.7-Max": 79.1,
+          "GPT 5.6 Sol (max)": 72.7
+        }
+      }
+    },
+    "multi_turn_agents": {
+      "device": {
+        "model": "Qwen/Qwen3.5-2B",
+        "benchmark": "TAU2-Bench",
+        "score": 48.8,
+        "source": "Qwen/Qwen3.5-2B",
+        "comparison": {
+          "Qwen3.5-0.8B": 11.6
+        }
+      },
+      "small": {
+        "model": "IFM/K2-Horizon-MoVA-36B-A4B",
+        "benchmark": "τ³-Banking",
+        "score": 26.8,
+        "source": "ifm32",
+        "comparison": {
+          "Qwen/Qwen3.6-35B-A3B": 9.3
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "tau3-Banking Agentic tool use",
+        "score": 25.8,
+        "source": "IFM/K2-Horizon-7B",
+        "comparison": {
+          "Qwen3.5-9B": 7.0,
+          "Granite 4.2-8B": 7.6,
+          "Muse Glimmer-30B": 24.0
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "benchmark": "Real-world tool use Toolathlon Verified (Pass@1)",
+        "score": 73.5,
+        "source": "Qwen/Qwen3.8-Flash-Next",
+        "comparison": {
+          "DeepSeek-V4-Flash-0731": 70.3
+        }
+      },
+      "large": {
+        "model": "IFM/K2-Horizon-375B-A23B",
+        "benchmark": "tau3-Banking Agentic tool use",
+        "score": 34.0,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "MiniMaxAI/MiniMax-M3": 15.3
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3",
+        "benchmark": "Toolathlon Verified",
+        "score": 76.5,
+        "source": "zai-org/GLM-5.3",
+        "comparison": {
+          "GLM-5.3": 73,
+          "DeepSeek-V4 Pro-0813": 74.1
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3",
+        "benchmark": "Toolathlon Verified",
+        "score": 76.5,
+        "source": "zai-org/GLM-5.3",
+        "comparison": {
+          "GLM-5.3": 73,
+          "DeepSeek-V4 Pro-0813": 74.1
+        }
+      }
+    },
+    "software_engineering": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "SWE-bench Verified Software engineering",
+        "score": 32.2,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 1.8
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "SWE-bench Verified",
+        "score": 73.4,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 70.0,
+          "Gemma4-26BA4B": 17.4
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "SWE-bench Verified Software engineering",
+        "score": 72.4,
+        "source": "IFM/K2-Horizon-7B",
+        "comparison": {
+          "Gemma 4-12B": 30.6,
+          "Granite 4.2-8B": 47.7,
+          "Qwen3.5-9B": 50.8
+        }
+      },
+      "big": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "benchmark": "DeepSWE v1.1",
+        "score": 77,
+        "source": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "comparison": {
+          "deepseek-ai/DeepSeek-V4.1-Flash": 74.2
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "Agentic coding SWE-bench Pro",
+        "score": 61.7,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 53.5
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "SWE Marathon v1.1",
+        "score": 51.7,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 42.5,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 40.0
+        }
+      },
+      "frontier": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "benchmark": "DeepSWE v1.1",
+        "score": 77,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "moonshotai/Kimi-K3.1-Pro": 75.5,
+          "GLM-5.3 (max)": 66.9
+        }
+      }
+    },
+    "terminal_tasks": {
+      "device": {
+        "model": "ibm-granite/granite-4.2-3b",
+        "benchmark": "Terminal-Bench 2.1 Agentic terminal use",
+        "score": 13.9,
+        "source": "IFM/K2-Horizon-3.7B",
+        "comparison": {
+          "NVIDIA-Nemotron-3-Nano-4B-BF16": 3.7
+        }
+      },
+      "small": {
+        "model": "IFM/K2-Horizon-MoVA-36B-A4B",
+        "benchmark": "Terminal-Bench 2.1",
+        "score": 58.6,
+        "source": "ifm32",
+        "comparison": {
+          "Qwen/Qwen3.6-35B-A3B": 44.9
+        }
+      },
+      "medium": {
+        "model": "IFM/K2-Horizon-7B",
+        "benchmark": "Terminal-Bench 2.1 Agentic terminal use",
+        "score": 44.6,
+        "source": "IFM/K2-Horizon-7B",
+        "comparison": {
+          "Granite 4.2-8B": 18.4,
+          "Gemma 4-12B": 27.3,
+          "Qwen3.5-9B": 29.2
+        }
+      },
+      "big": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "benchmark": "Terminal-Bench 4.0",
+        "score": 42.3,
+        "source": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "comparison": {
+          "deepseek-ai/DeepSeek-V4.1-Flash": 31.2
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "Agentic terminal coding Terminal Bench 2.1 (Terminus)",
+        "score": 73.0,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 63.4
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Terminal-Bench 4.0",
+        "score": 65.7,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 41.8,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 42.3
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Terminal-Bench 4.0",
+        "score": 65.7,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 41.8,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 42.3
+        }
+      }
+    },
+    "skills_workflows": {
+      "device": {
+        "model": "ay2r/sqlforge-3b",
+        "benchmark": "Spider dev execution accuracy (SQLite, BF16)",
+        "score": 78.5,
+        "source": "ay2r/sqlforge-3b",
+        "comparison": {
+          "Qwen2.5-Coder-3B-Instruct": 71.8
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "SkillsBench Avg5",
+        "score": 28.7,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 4.4,
+          "Gemma4-26BA4B": 12.3
+        }
+      },
+      "medium": {
+        "model": "Spreadsheet-RL/Spreadsheet-RL-8B",
+        "benchmark": "SpreadsheetBench pass@1 (Excel, step 35)",
+        "score": 22.3,
+        "source": "Spreadsheet-RL/Spreadsheet-RL-8B",
+        "comparison": {
+          "Qwen3-8B + same agent harness and tools": 16.7
+        }
+      },
+      "big": {
+        "model": "Qwen/Qwen3.8-Flash-Next",
+        "benchmark": "Long-horizon office work CoWorkBench",
+        "score": 73.9,
+        "source": "Qwen/Qwen3.8-Flash-Next",
+        "comparison": {
+          "DeepSeek-V4-Flash-0731": 45.1
+        }
+      },
+      "large": {
+        "model": "Qwen/Qwen3.8-27B",
+        "benchmark": "Long-horizon office work CoWorkBench",
+        "score": 70.7,
+        "source": "Qwen/Qwen3.8-27B",
+        "comparison": {
+          "Qwen/Qwen3.6-27B": 61.0
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "OfficeQA Pro v2",
+        "score": 64.4,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 31.1,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 40.4
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "OfficeQA Pro v2",
+        "score": 64.4,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 31.1,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 40.4
+        }
+      }
+    },
+    "general_agentic": {
+      "device": {
+        "model": "alibaba-pai/SearchQwen2.5-3B",
+        "benchmark": "Deep Search average (structured search/browse tools)",
+        "score": 21.4,
+        "source": "alibaba-pai/SearchQwen2.5-3B",
+        "comparison": {
+          "Qwen2.5-3B-Instruct + same tools": 7.05
+        }
+      },
+      "small": {
+        "model": "Qwen/Qwen3.6-35B-A3B",
+        "benchmark": "Claw-Eval Avg",
+        "score": 68.7,
+        "source": "Qwen/Qwen3.6-35B-A3B",
+        "comparison": {
+          "Qwen/Qwen3.5-35B-A3B": 65.4,
+          "Gemma4-26BA4B": 58.8
+        }
+      },
+      "medium": {
+        "model": "Qwen/Qwen3.5-9B",
+        "benchmark": "DeepPlanning",
+        "score": 18,
+        "source": "Qwen/Qwen3.5-9B",
+        "comparison": {
+          "Qwen3.5-4B": 17.6,
+          "Qwen3-30BA3B-Thinking-2507": 4.9
+        }
+      },
+      "big": {
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "benchmark": "Automation-Bench v1.0.6",
+        "score": 60.5,
+        "source": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "comparison": {
+          "deepseek-ai/DeepSeek-V4.1-Flash": 54.8
+        }
+      },
+      "large": {
+        "model": "MiniMaxAI/MiniMax-M3",
+        "benchmark": "WildClawBench In-the-wild agentic tasks",
+        "score": 56.4,
+        "source": "IFM/K2-Horizon-375B-A23B",
+        "comparison": {
+          "IFM/K2-Horizon-375B-A23B": 50.9
+        }
+      },
+      "huge": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Agents' Last Exam (ALL)",
+        "score": 43.2,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 26.2,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 37.7
+        }
+      },
+      "frontier": {
+        "model": "moonshotai/Kimi-K3.1-Pro",
+        "benchmark": "Agents' Last Exam (ALL)",
+        "score": 43.2,
+        "source": "moonshotai/Kimi-K3.1-Pro",
+        "comparison": {
+          "GLM-5.3 (max)": 26.2,
+          "deepseek-ai/DeepSeek-V4.1-Flash-1017": 37.7
+        }
+      }
+    }
+  },
+  "selection": "Top reported single-model score in the named comparison. Each cell has its own cohort and protocol. Null means insufficient reviewed evidence. Frontier admits every open-weight size. Percent scores except where the benchmark names index points. Means use the listed rows at equal weight; compare means within a cell only. Citations identify comparison cohorts, some of which include other sizes. The date is the review date. Model parameters are nominal billions unless a checkpoint count is specified."
+}

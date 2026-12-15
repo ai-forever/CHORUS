@@ -1,0 +1,81 @@
+# Одиночная модель как есть (ModelInferencePolicy): Qwen3.8-Flash-Next, reasoning xhigh; ответ модели уходит
+# клиенту без правок. Бейзлайн для агентных colloquium.
+# Замер: CoworkBench (офисные агентные задачи): 77.7%, ~8.1 PFLOPs на задачу.
+# Железо: одна нода, 8×H200.
+#
+# Запуск: python -m colloquium.serve --config colloquium/configs/local/h200/single_qwen38_flash_next.yaml --port 8000
+# Несколько нод — см. colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumSwarm
+agentic_mode: true
+servers:
+- model_path: Qwen/Qwen3.8-Flash-Next-FP8
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_model_len: 131072
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  tool_call_parser: qwen3_xml
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    enable-expert-parallel: true
+    moe-backend: triton
+    no-enable-flashinfer-autotune: true
+    language-model-only: true
+    max-num-seqs: 128
+    max-cudagraph-capture-size: 128
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_PLE_CPU_OFFLOAD: '0'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+        reasoning_effort: xhigh
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+        repetition_penalty: 1.0
+        max_tokens: 32768
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 1.5
+        repetition_penalty: 1.0
+        max_tokens: 32768
+
+roles:
+  writer: Qwen/Qwen3.8-Flash-Next-FP8
+
+routes:
+  trivial:
+    policy: ModelInferencePolicy
+    writer_cot: 'on'
+
+force_route: trivial
+enforce_client_sampling: false
+writer_default_max_tokens: 32768
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 5400
+seed: 42

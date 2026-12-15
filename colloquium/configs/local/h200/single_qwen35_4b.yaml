@@ -1,0 +1,64 @@
+# Одиночная модель (TrivialPolicy, force_route: trivial): Qwen3.5-4B без панели и судьи — бейзлайн.
+# Замер: 8 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): среднее 0.662.
+# Железо: одна нода, 1–2 GPU.
+#
+# Запуск: python -m colloquium.serve --config colloquium/configs/local/h200/single_qwen35_4b.yaml --port 8000
+# Несколько нод — см. colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumSwarm
+servers:
+- model_path: Qwen/Qwen3.5-4B
+  port: 8101
+  host: localhost
+  cuda_visible_devices: 0,1
+  tensor_parallel_size: 1
+  data_parallel_size: 2
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  tool_call_parser: qwen3_xml
+  enable_auto_tool_choice: true
+  extra_vllm_args: {}
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+
+roles:
+  writer: Qwen/Qwen3.5-4B
+
+routes:
+  trivial:
+    policy: TrivialPolicy
+    prompt_version: null
+    writer_prompt_version: null
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+    writer_cot: 'off'
+
+force_route: trivial
+enforce_client_sampling: false
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 600
+startup_timeout_sec: 1800
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

@@ -1,0 +1,70 @@
+# Одиночная модель как есть (ModelInferencePolicy): Qwen3.8-Flash-Next, reasoning xhigh; ответ модели уходит
+# клиенту без правок. Бейзлайн для агентных colloquium.
+# Замер: CoworkBench (офисные агентные задачи): 77.7%, ~8.1 PFLOPs на задачу.
+# Через API OpenRouter: те же модели, промпты и sampling, что в local/h200; замер выше сделан на своих GPU.
+#
+# Запуск: export OPENROUTER_API_KEY=...
+#         python -m colloquium.serve --config colloquium/configs/remote/single_qwen38_flash_next.yaml --port 8000
+
+swarm_class: colloquium.ColloquiumSwarm
+agentic_mode: true
+model_backend: remote_api
+remote_api:
+  base_url: https://openrouter.ai/api/v1
+  api_key: ${OPENROUTER_API_KEY}
+  headers:
+    X-Title: chorus
+  session:
+    headers:
+    - x-session-id
+    body_fields:
+    - session_id
+
+servers:
+- model_path: qwen/qwen3.8-flash
+  model_key: Qwen/Qwen3.8-Flash-Next-FP8
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          effort: xhigh
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+        repetition_penalty: 1.0
+        max_tokens: 32768
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 1.5
+        repetition_penalty: 1.0
+        max_tokens: 32768
+
+roles:
+  writer: Qwen/Qwen3.8-Flash-Next-FP8
+
+routes:
+  trivial:
+    policy: ModelInferencePolicy
+    writer_cot: 'on'
+
+force_route: trivial
+enforce_client_sampling: false
+writer_default_max_tokens: 32768
+debug: false
+request_timeout_sec: 3600
+seed: 42

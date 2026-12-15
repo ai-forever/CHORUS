@@ -1,0 +1,208 @@
+# Шаблон: свои эксперты по доменам (StructuredPanelSelector + FullColloquiumPolicy) через OpenRouter.
+# Роутер определяет домен запроса, в панель идут первые selected_count моделей из списка домена
+# в prompts/full_colloquium/panel_selector/non_agentic/domain_experts_custom.json (список — по убыванию качества).
+# Как поменять состав:
+#   1. впишите модели в servers (model_path — id модели у провайдера);
+#   2. упорядочьте экспертов в domain_experts_custom.json или укажите путь к своему файлу
+#      в panel_selector.domain_rankings_file;
+#   3. candidate_count = числу моделей в routes.*.panel, selected_count — сколько экспертов звать (1–4).
+#
+# Запуск: export OPENROUTER_API_KEY=...
+#         python -m colloquium.serve --config colloquium/configs/remote/structured_custom.yaml --port 8000
+
+swarm_class: colloquium.ColloquiumSwarm
+model_backend: remote_api
+remote_api:
+  base_url: https://openrouter.ai/api/v1
+  api_key: ${OPENROUTER_API_KEY}
+  headers:
+    X-Title: chorus
+  session:
+    headers:
+    - x-session-id
+    body_fields:
+    - session_id
+
+servers:
+- model_path: z-ai/glm-5.2
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: qwen/qwen3.5-397b-a17b
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: moonshotai/kimi-k2.6
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+- model_path: minimax/minimax-m3
+  port: 1
+  enable_auto_tool_choice: true
+  default_extra_body:
+    reasoning:
+      enabled: false
+  cot:
+    'on':
+      extra_body:
+        reasoning:
+          enabled: true
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+    'off':
+      extra_body:
+        reasoning:
+          enabled: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.3
+        repetition_penalty: 1.1
+        max_tokens: 16384
+
+roles:
+  complexity_classifier: z-ai/glm-5.2
+  judge: qwen/qwen3.5-397b-a17b
+  writer: z-ai/glm-5.2
+
+panel_selector:
+  selector_class: StructuredPanelSelector
+  model_key: qwen/qwen3.5-397b-a17b
+  candidate_count: 4
+  selected_count: 2
+  emit_verifiability: false
+  prompt_version: v3
+  domain_rankings_file: domain_experts_custom.json
+  sampling:
+    max_tokens: 8192
+    temperature: 0.7
+    top_p: 0.3
+    repetition_penalty: 1.1
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+complexity_classifier_task_type: true
+routes:
+  trivial:
+    policy: TrivialPolicy
+    prompt_version: null
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  simple:
+    policy: FullColloquiumPolicy
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v6
+    writer_prompt_version: simple_v6
+    writer_cot: 'on'
+    panel:
+    - model_key: z-ai/glm-5.2
+    - model_key: moonshotai/kimi-k2.6
+    - model_key: minimax/minimax-m3
+    - model_key: qwen/qwen3.5-397b-a17b
+    panel_guided_json: false
+    panel_tool_calls_as_text: true
+    judge_guided_json: false
+    judge_salvage_truncated_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  complex:
+    policy: FullColloquiumPolicy
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: v6
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel:
+    - model_key: z-ai/glm-5.2
+    - model_key: moonshotai/kimi-k2.6
+    - model_key: minimax/minimax-m3
+    - model_key: qwen/qwen3.5-397b-a17b
+    panel_guided_json: true
+    panel_tool_calls_as_text: true
+    judge_guided_json: true
+    judge_salvage_truncated_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+
+enforce_client_sampling: false
+debug: false
+request_timeout_sec: 3600
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

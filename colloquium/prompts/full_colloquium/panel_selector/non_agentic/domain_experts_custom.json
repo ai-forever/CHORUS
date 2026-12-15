@@ -1,0 +1,25 @@
+{
+  "_help": "Эксперты по доменам по убыванию качества. Панель из k моделей = первые k элементов списка. Элемент — model_key строкой (рассуждения включены) или {\"model_key\": ..., \"cot\": \"off\"}. domains — домены, между которыми выбирает роутер; fallback_domain — если роутер не ответил; verifiable_prior — флаг «ответ проверяем» по умолчанию для политик verifiable.",
+  "domains": ["science_qa", "code", "math", "english_knowledge", "russian_knowledge", "function_calling", "instructive_task", "multi_turn_agents"],
+  "fallback_domain": "english_knowledge",
+  "verifiable_prior": {
+    "science_qa": true,
+    "code": true,
+    "math": true,
+    "english_knowledge": false,
+    "russian_knowledge": false,
+    "function_calling": true,
+    "instructive_task": true,
+    "multi_turn_agents": false
+  },
+  "rankings": {
+    "science_qa": ["minimax/minimax-m3", "qwen/qwen3.5-397b-a17b", "moonshotai/kimi-k2.6", "z-ai/glm-5.2"],
+    "code": ["moonshotai/kimi-k2.6", "z-ai/glm-5.2", "qwen/qwen3.5-397b-a17b", "minimax/minimax-m3"],
+    "math": ["moonshotai/kimi-k2.6", "qwen/qwen3.5-397b-a17b", "z-ai/glm-5.2", "minimax/minimax-m3"],
+    "english_knowledge": ["qwen/qwen3.5-397b-a17b", "z-ai/glm-5.2", "moonshotai/kimi-k2.6", "minimax/minimax-m3"],
+    "russian_knowledge": ["qwen/qwen3.5-397b-a17b", "z-ai/glm-5.2", "minimax/minimax-m3", "moonshotai/kimi-k2.6"],
+    "function_calling": ["z-ai/glm-5.2", "qwen/qwen3.5-397b-a17b", "minimax/minimax-m3", "moonshotai/kimi-k2.6"],
+    "instructive_task": ["z-ai/glm-5.2", "moonshotai/kimi-k2.6", "qwen/qwen3.5-397b-a17b", "minimax/minimax-m3"],
+    "multi_turn_agents": ["qwen/qwen3.5-397b-a17b", "z-ai/glm-5.2", "moonshotai/kimi-k2.6", "minimax/minimax-m3"]
+  }
+}

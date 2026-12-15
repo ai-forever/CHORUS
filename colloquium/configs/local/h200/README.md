@@ -1,0 +1,34 @@
+# Конфиги для H200 (141 ГБ)
+
+Раскладка моделей под ноды с 8×H200 141 ГБ: меньше GPU на модель и больше одновременных запросов, чем на H100.
+Здесь же агентные конфиги (hard, `verifiable_large_agentic`) и одиночная модель для сравнения.
+
+| Конфиг | Политика | Модели | Замер | Железо |
+|---|---|---|---|---|
+| [`full_colloquium_large`](full_colloquium_large.yaml) | Полный Colloquium на больших моделях (FullColloquiumPolicy), лучшее качество на открытых бенчмарках | Панель: GLM-5.2, Qwen3.5-397B, Kimi-K2.6, Hy3. Классификатор сложности и writer — GLM-5.2, судья — Qwen3.5-397B. | 7 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench), режим рассуждений: среднее 0.869 (лучшая одиночная модель, Qwen3.5-397B, — 0.845). | 4 ноды по 8 GPU (по одной модели на ноду, node_rank 0–3) |
+| [`full_colloquium_small`](full_colloquium_small.yaml) | Полный Colloquium на малых моделях (FullColloquiumPolicy) | Панель: Qwen3.5-4B, Qwen3-4B-Instruct, Gemma-3-4B, Mellum2-12B-A2.5B. Классификатор сложности и writer — Qwen3.5-4B, судья — gpt-oss-20b. | 8 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): среднее 0.682. | одна нода, 8 GPU |
+| [`structured_large`](structured_large.yaml) | Эксперты домена на больших моделях (StructuredPanelSelector + FullColloquiumPolicy) | Панель: GLM-5.2, Qwen3.5-397B, Kimi-K2.6, MiniMax-M3. Классификатор сложности и writer — GLM-5.2, судья и роутер — Qwen3.5-397B. | 7 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench), режим рассуждений: среднее 0.855. | 4 ноды по 8 GPU (по одной модели на ноду, node_rank 0–3) |
+| [`structured_small`](structured_small.yaml) | Эксперты домена на малых моделях (StructuredPanelSelector + FullColloquiumPolicy) | Панель: Qwen3.5-4B, Qwen3-4B Instruct/Thinking, Mellum2-12B-A2.5B Instruct/Thinking, Gemma-4-E4B, VibeThinker-3B. Классификатор сложности и writer — Qwen3.5-4B, судья и роутер — gpt-oss-20b. | 8 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): среднее 0.680 (базовый colloquium из 4 моделей — 0.682). | одна нода, 8 GPU |
+| [`verifiable_large`](verifiable_large.yaml) | Верифицируемые ответы на больших моделях (VerifiableAdaptiveFullColloquiumLarge), одна модель в панели, sampling — рекомендованный разработчиками моделей | Панель: GLM-5.2, Qwen3.5-397B, Kimi-K2.6, MiniMax-M3. Классификатор сложности и writer — GLM-5.2, судья и роутер — Qwen3.5-397B. | 7 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench), режим рассуждений: среднее 0.864 — на 0.5 п. ниже полного colloquium, но отвечает 1 модель вместо 4; лучшие IFBench (0.740) и BFCL-v4 (0.770) среди наших конфигураций. | 4 ноды по 8 GPU (по одной модели на ноду, node_rank 0–3) |
+| [`verifiable_small`](verifiable_small.yaml) | Верифицируемые ответы на малых моделях (VerifiableAdaptiveFullColloquium) | Панель: Qwen3.5-4B, Qwen3-4B Instruct/Thinking, Mellum2-12B-A2.5B Instruct/Thinking, Gemma-4-E4B, VibeThinker-3B. Классификатор сложности и writer — Qwen3.5-4B, судья и роутер — gpt-oss-20b. | 8 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): среднее 0.726 — лучшая политика на малых моделях, +6.4 п. к Qwen3.5-4B, IFBench 0.613 против 0.303. | одна нода, 8 GPU |
+| [`verifiable_large_agentic`](verifiable_large_agentic.yaml) | Верифицируемые ответы для агентов (VerifiableAdaptiveFullColloquiumLarge, агентные домены роутера) | Панель: GLM-5.1, Kimi-K2.6, Qwen3.5-397B, MiniMax-M3. Классификатор сложности и writer — GLM-5.1, судья и роутер — Qwen3.5-397B. | [SWE-bench Verified](../../../../docs/data/agent_tasks.json) (100 задач): 77.0%, ~52 PFLOPs на задачу. | 4 ноды по 8 GPU (по одной модели на ноду, node_rank 0–3) |
+| [`hard_economy_optimized`](hard_economy_optimized.yaml) | Агентный colloquium, лучший результат (HardComboEconomyOptimized) | Панель: Qwen3.8-Flash-Next (reasoning xhigh) и DeepSeek-V4.1-Flash (reasoning high), судья — Qwen3.8-Flash-Next. Судья не вызывается на служебных запросах без tools и когда панель согласна; ответы панели стоят в конце промпта судьи (кэш префикса). | CoworkBench³: 79.2% (каждая модель отдельно — 77.7%), ~21 PFLOPs на задачу. | одна нода 8×H200 (по 4 GPU на модель) |
+| [`hard_economy_optimized_medium`](hard_economy_optimized_medium.yaml) | Панель Medium, до 9 млрд параметров на модель | K2-Horizon-7B — судья и панелист, второй панелист — Granite 4.2 8B. При разборе судья может выбрать другой инструмент клиента. | — | 2×H200 |
+| [`hard_combo`](hard_combo.yaml) | Агентный colloquium, судья на каждом ходе (ColloquiumHardComboPolicy) | Панель: Qwen3.8-Flash-Next (reasoning xhigh) и DeepSeek-V4.1-Flash (reasoning high), судья — Qwen3.8-Flash-Next. | CoworkBench³: 79.0%, ~33 PFLOPs на задачу. | одна нода 8×H200 (по 4 GPU на модель) |
+| [`hard_economy_service_nocot`](hard_economy_service_nocot.yaml) | Агентный colloquium, служебные запросы без CoT (HardComboEconomyServiceNoCoT) | Панель: Kimi-K2.6 и DeepSeek-V4-Pro (reasoning high), судья и service_model — Kimi-K2.6. | CoworkBench³: 57.6% (Kimi-K2.6 — 56.1%, DeepSeek-V4-Pro — 53.5%). | 2 ноды по 8×H200 (по одной модели на ноду) |
+| [`hard_level0`](hard_level0.yaml) | Агентный colloquium, уровень 0 (ColloquiumHardPolicy) | Панель: Qwen3.8-Flash-Next (reasoning xhigh) и DeepSeek-V4.1-Flash (reasoning high), судья — Qwen3.8-Flash-Next. | отдельно не замерялась, работает внутри ColloquiumHardComboPolicy. Для экспериментов. | одна нода 8×H200 (по 4 GPU на модель) |
+| [`hard_level1`](hard_level1.yaml) | Агентный colloquium, уровень 1 (ColloquiumHardNativePolicy) | Панель: Qwen3.8-Flash-Next (reasoning xhigh) и DeepSeek-V4.1-Flash (reasoning high), судья — Qwen3.8-Flash-Next. | отдельно не замерялась, работает внутри ColloquiumHardComboPolicy. Для экспериментов. | одна нода 8×H200 (по 4 GPU на модель) |
+| [`single_qwen35_4b`](single_qwen35_4b.yaml) | Одиночная модель (TrivialPolicy, force_route: trivial) | — | 8 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench, τ²-bench): среднее 0.662. | одна нода, 1–2 GPU |
+| [`single_qwen38_flash_next`](single_qwen38_flash_next.yaml) | Одиночная модель как есть (ModelInferencePolicy) | — | CoworkBench³ (офисные агентные задачи): 77.7%, ~8.1 PFLOPs на задачу. | одна нода, 8×H200 |
+
+
+Запуск на одной ноде:
+
+```bash
+python -m colloquium.serve --config colloquium/configs/local/h200/hard_economy_optimized.yaml --port 8000
+```
+
+Конфиги на нескольких нодах — см. [запуск на нескольких нодах](../README.md#несколько-нод) и
+[патчи vLLM](../vllm_patches/README.md).
+
+³ CoworkBench — [Universal Agent 0.3.0](https://gitverse.ru/gigacode-ai/universal-agent). [Список задач](../../../../docs/data/agent_tasks.json).

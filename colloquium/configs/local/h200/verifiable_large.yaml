@@ -1,0 +1,262 @@
+# Проверяемые ответы на больших моделях (VerifiableAdaptiveFullColloquiumLarge), одна модель в панели,
+# sampling — рекомендованный разработчиками моделей.
+# Панель: GLM-5.2, Qwen3.5-397B, Kimi-K2.6, MiniMax-M3. ComplexityClassifier и writer — GLM-5.2, судья и роутер — Qwen3.5-397B.
+# Замер: 7 открытых бенчмарков (GPQA-Diamond, HumanEval+, MATH-500, MMLU-Pro-EN, MMLU-RU, BFCL-v4, IFBench), режим рассуждений: среднее 0.864 — на 0.5 п. ниже полного colloquium,
+# но отвечает 1 модель вместо 4; лучшие IFBench (0.740) и BFCL-v4 (0.770) среди наших конфигураций.
+# Железо: 4 ноды по 8 GPU (по одной модели на ноду, node_rank 0–3).
+#
+# Запуск: python -m colloquium.serve --config colloquium/configs/local/h200/verifiable_large.yaml --port 8000
+# Несколько нод — см. colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumSwarm
+servers:
+- model_path: QuantTrio/GLM-5.2-Int4-Int8Mix
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 0,1,2,3
+  tensor_parallel_size: 4
+  data_parallel_size: 1
+  dtype: bfloat16
+  gpu_memory_utilization: 0.88
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: glm45
+  tool_call_parser: glm47
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    quantization: compressed-tensors
+    enable-expert-parallel: true
+    kv-cache-dtype: fp8
+    max-num-seqs: 32
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 16384
+- model_path: Qwen/Qwen3.5-397B-A17B-FP8
+  port: 8101
+  host: localhost
+  node_rank: 1
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 1
+  data_parallel_size: 8
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  tool_call_parser: qwen3_coder
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    enable-expert-parallel: true
+    language-model-only: true
+    max-num-seqs: 96
+    moe-backend: triton
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_USE_DEEP_GEMM: '0'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+        repetition_penalty: 1.0
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 1.5
+        repetition_penalty: 1.0
+        max_tokens: 16384
+- model_path: moonshotai/Kimi-K2.6
+  port: 8101
+  host: localhost
+  node_rank: 2
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_model_len: 65536
+  trust_remote_code: true
+  reasoning_parser: kimi_k2
+  tool_call_parser: kimi_k2
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    kv-cache-dtype: fp8
+    mm-encoder-tp-mode: data
+    max-num-batched-tokens: 4096
+    max-num-seqs: 16
+    max-cudagraph-capture-size: 16
+    compilation-config:
+      pass_config:
+        fuse_allreduce_rms: false
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_DISABLE_SHARED_EXPERTS_STREAM: '1'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        thinking: true
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        thinking: false
+      sampling:
+        temperature: 0.6
+        top_p: 0.95
+        max_tokens: 16384
+- model_path: MiniMaxAI/MiniMax-M3-MXFP8
+  port: 8101
+  host: localhost
+  node_rank: 3
+  cuda_visible_devices: 0,1,2,3,4,5,6,7
+  tensor_parallel_size: 8
+  data_parallel_size: 1
+  dtype: auto
+  max_model_len: 65536
+  trust_remote_code: true
+  reasoning_parser: minimax_m3
+  tool_call_parser: minimax_m3
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    enable-expert-parallel: false
+    block-size: 128
+    max-num-seqs: 32
+    moe-backend: marlin
+    disable-custom-all-reduce: true
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+    VLLM_MXFP8_EMULATION_DEQUANT_AT_LOAD: '0'
+    VLLM_ALLREDUCE_USE_SYMM_MEM: '0'
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    thinking_mode: disabled
+  cot:
+    'on':
+      chat_template_kwargs:
+        thinking_mode: enabled
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 40
+        max_tokens: 16384
+    'off':
+      chat_template_kwargs:
+        thinking_mode: disabled
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 40
+        max_tokens: 16384
+
+roles:
+  complexity_classifier: QuantTrio/GLM-5.2-Int4-Int8Mix
+  judge: Qwen/Qwen3.5-397B-A17B-FP8
+  writer: QuantTrio/GLM-5.2-Int4-Int8Mix
+
+panel_selector:
+  selector_class: StructuredPanelSelector
+  model_key: Qwen/Qwen3.5-397B-A17B-FP8
+  candidate_count: 4
+  selected_count: 1
+  emit_verifiability: true
+  prompt_version: v3
+  domain_rankings_file: domain_rankings_large_verifiable.json
+  sampling:
+    max_tokens: 8192
+
+complexity_classifier_prompt_version: v4
+complexity_classifier_prompt_lang: en
+complexity_classifier_task_type: true
+routes:
+  trivial:
+    policy: TrivialPolicy
+    writer_strip_leading_newlines: true
+    prompt_version: null
+    writer_prompt_version: v6
+    writer_cot: 'on'
+    panel: []
+    panel_guided_json: true
+    judge_reasoning_effort: null
+  simple:
+    policy: VerifiableAdaptiveFullColloquiumLarge
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: simple_v6
+    writer_prompt_version: simple_v7
+    writer_cot: 'on'
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    panel_guided_json: false
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+  complex:
+    policy: VerifiableAdaptiveFullColloquiumLarge
+    panel_reasoning_fallback: true
+    judge_reasoning_fallback: true
+    writer_strip_leading_newlines: true
+    prompt_version: v6
+    writer_prompt_version: v7
+    writer_cot: 'on'
+    panel:
+    - model_key: QuantTrio/GLM-5.2-Int4-Int8Mix
+    - model_key: Qwen/Qwen3.5-397B-A17B-FP8
+    - model_key: moonshotai/Kimi-K2.6
+    - model_key: MiniMaxAI/MiniMax-M3-MXFP8
+    panel_guided_json: true
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 32768
+
+enforce_client_sampling: false
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 3600
+seed: 42
+complexity_classifier_sampling:
+  temperature: 0.0
+  max_tokens: 512

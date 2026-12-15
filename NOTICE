@@ -1,0 +1,8 @@
+CHORUS is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+router/clef.py is joint_schema_model.py from Cloudflare/clef-flash
+(https://huggingface.co/Cloudflare/clef-flash), Copyright Cloudflare, Inc., licensed under the
+Apache License, Version 2.0 (see router/LICENSE-clef-flash). The router weights are a
+fine-tune of clef-flash (Qwen3.5-9B backbone) and are distributed under the same license.
+
+The Noto Sans SC font subsets used by the animation generator are licensed under the SIL Open Font License 1.1 (docs/assets/generator/fonts/OFL.txt). Model checkpoints referenced in configuration files are subject to their respective upstream licenses. vLLM patch snippets target vllm-project/vllm (Apache-2.0).

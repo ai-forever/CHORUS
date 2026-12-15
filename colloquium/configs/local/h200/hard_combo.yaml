@@ -1,0 +1,131 @@
+# Агентный colloquium, судья на каждом ходе (ColloquiumHardComboPolicy): уровень 0 (JSON-ревью) на ходах с длинными
+# аргументами вызова (≥ 2000 символов), иначе уровень 1 (судья сам отдаёт ответ).
+# Панель: Qwen3.8-Flash-Next (reasoning xhigh) и DeepSeek-V4.1-Flash (reasoning high), судья — Qwen3.8-Flash-Next.
+# Замер: CoworkBench: 79.0%, ~33 PFLOPs на задачу.
+# Железо: одна нода 8×H200 (по 4 GPU на модель).
+#
+# Запуск: python -m colloquium.serve --config colloquium/configs/local/h200/hard_combo.yaml --port 8000
+# Несколько нод — см. colloquium/configs/local/README.md.
+
+swarm_class: colloquium.ColloquiumHardSwarm
+servers:
+- model_path: Qwen/Qwen3.8-Flash-Next-FP8
+  port: 8101
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 0,1,2,3
+  tensor_parallel_size: 4
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_model_len: 262144
+  trust_remote_code: false
+  reasoning_parser: qwen3
+  tool_call_parser: qwen3_xml
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    enable-expert-parallel: true
+    moe-backend: triton
+    no-enable-flashinfer-autotune: true
+    language-model-only: true
+    max-num-seqs: 128
+    max-cudagraph-capture-size: 128
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_PLE_CPU_OFFLOAD: '0'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs:
+    enable_thinking: false
+  cot:
+    'on':
+      chat_template_kwargs:
+        enable_thinking: true
+        reasoning_effort: xhigh
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 0.0
+        repetition_penalty: 1.0
+        max_tokens: 32768
+    'off':
+      chat_template_kwargs:
+        enable_thinking: false
+      sampling:
+        temperature: 0.7
+        top_p: 0.8
+        top_k: 20
+        min_p: 0.0
+        presence_penalty: 1.5
+        repetition_penalty: 1.0
+        max_tokens: 32768
+- model_path: deepseek-ai/DeepSeek-V4.1-Flash
+  port: 8102
+  host: localhost
+  node_rank: 0
+  cuda_visible_devices: 4,5,6,7
+  tensor_parallel_size: 4
+  data_parallel_size: 1
+  dtype: auto
+  gpu_memory_utilization: 0.9
+  max_model_len: 262144
+  trust_remote_code: false
+  reasoning_parser: deepseek_v41
+  tool_call_parser: deepseek_v41
+  enable_auto_tool_choice: true
+  extra_vllm_args:
+    tokenizer-mode: deepseek_v41
+    language-model-only: true
+    enable-expert-parallel: true
+    max-num-batched-tokens: 8192
+    max-num-seqs: 32
+  env:
+    VLLM_ENGINE_READY_TIMEOUT_S: '3600'
+    VLLM_USE_V2_MODEL_RUNNER: '1'
+    VLLM_FLASHINFER_ALLREDUCE_BACKEND: trtllm
+  default_extra_body: {}
+  default_chat_template_kwargs: {}
+  cot:
+    'on':
+      chat_template_kwargs:
+        reasoning_effort: high
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 32768
+    'off':
+      chat_template_kwargs:
+        reasoning_effort: low
+      sampling:
+        temperature: 1.0
+        top_p: 0.95
+        max_tokens: 8192
+
+roles:
+  judge: Qwen/Qwen3.8-Flash-Next-FP8
+
+combo_review_min_args_chars: 2000
+routes:
+  complex:
+    policy: ColloquiumHardComboPolicy
+    prompt_version: hard_v2
+    agent_prompt_version: agent_hard_v1
+    judge_reasoning_fallback: true
+    panel_reasoning_fallback: true
+    panel:
+    - model_key: Qwen/Qwen3.8-Flash-Next-FP8
+    - model_key: deepseek-ai/DeepSeek-V4.1-Flash
+    judge_reasoning_effort: null
+    judge_sampling:
+      max_tokens: 65536
+
+enforce_client_sampling: false
+guided_backend: xgrammar
+log_dir: null
+debug: false
+request_timeout_sec: 3600
+startup_timeout_sec: 5400
+watchdog_slow_health_strikes: 40
+seed: 42
