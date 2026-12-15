@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/ai-forever/CHORUS-router"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-CHORUS--router-ffc107" alt="Hugging Face · CHORUS-router"></a>
+  <a href="https://habr.com/ru/companies/sberbank/articles/1120294/"><img src="https://img.shields.io/badge/Habr-%E6%96%87%E7%AB%A0%20(%E4%BF%84%E8%AF%AD)-65A3BE?logo=habr&amp;logoColor=white" alt="Habr · 文章（俄语）"></a>
 </p>
 
 <p align="center"><a href="README.md">Русский</a> · <a href="README_en.md">English</a> · <b>中文</b></p>
